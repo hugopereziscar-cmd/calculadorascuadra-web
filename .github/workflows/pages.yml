@@ -2,17 +2,14 @@ name: Publicar web
 on:
   push:
     branches: [main]
-    paths-ignore: ['visitas.json']
   workflow_dispatch: {}
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
+  publicar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,16 +17,12 @@ jobs:
         with:
           node-version: 20
       - run: node gen.js https://calculadorascuadra.com
-      - run: echo calculadorascuadra.com > out/CNAME && touch out/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: out
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
-    steps:
-      - id: d
-        uses: actions/deploy-pages@v4
+      - name: Subir a la rama gh-pages
+        run: |
+          cd out
+          echo calculadorascuadra.com > CNAME
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name=cuadra-bot -c user.email=cuadra-bot@users.noreply.github.com commit -q -m "Web publicada"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" gh-pages
