@@ -1,0 +1,37 @@
+{
+ "updated": "2026-12-17T10:05:51.694Z",
+ "fuente": "Cloudflare Web Analytics",
+ "dias": {
+  "2026-12-12": {
+   "_t": 40,
+   "_pv": 40
+  },
+  "2026-12-13": {
+   "_t": 40,
+   "_pv": 40
+  },
+  "2026-12-14": {
+   "_t": 0,
+   "_pv": 10,
+   "comision-plataforma-reparto-marketplace": 0
+  },
+  "2026-12-15": {
+   "_t": 40,
+   "_pv": 40,
+   "dias-para-mi-cumpleanos": 10,
+   "tarjeta-credito": 20,
+   "plazo-fijo": 10
+  },
+  "2026-12-16": {
+   "_t": 40,
+   "_pv": 100,
+   "calculadora-cagr": 0,
+   "tarjeta-credito": 10,
+   "cuantas-cuotas-me-faltan-por-pagar": 10,
+   "rentabilidad-anualizada": 0,
+   "cuanto-tarda-en-duplicarse-una-inversion": 10,
+   "roi": 0,
+   "calculadora-coste-de-oportunidad": 0
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "_ayuda": "Enlaces por tema (o '*'). Máx. 2 por página. Campos: nombre, texto, url (https), boton, paises. Amazon: tag cuadra26-21, solo España.",
+ "vivienda": [
+  {
+   "nombre": "Libros para comprar tu primera casa",
+   "texto": "Guías sobre hipotecas, ahorro para la entrada y negociación con el banco.",
+   "url": "https://www.amazon.es/s?k=libro+hipoteca+comprar+vivienda&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "prestamos": [
+  {
+   "nombre": "Libros para salir de deudas",
+   "texto": "Métodos prácticos para ordenar y quitar deudas.",
+   "url": "https://www.amazon.es/s?k=libro+salir+de+deudas+finanzas+personales&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "inversion": [
+  {
+   "nombre": "Los libros de inversión más vendidos",
+   "texto": "Para empezar a invertir con cabeza: fondos indexados, bolsa y largo plazo.",
+   "url": "https://www.amazon.es/s?k=libros+inversion+fondos+indexados&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "ahorro": [
+  {
+   "nombre": "Libros de ahorro y finanzas personales",
+   "texto": "Aprende a hacer un presupuesto y ahorrar cada mes.",
+   "url": "https://www.amazon.es/s?k=libros+finanzas+personales+ahorro&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  },
+  {
+   "nombre": "Agendas de presupuesto y gastos",
+   "texto": "Libretas para apuntar ingresos y gastos del mes.",
+   "url": "https://www.amazon.es/s?k=agenda+presupuesto+finanzas+personales&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "jubilacion": [
+  {
+   "nombre": "Libros sobre independencia financiera",
+   "texto": "Cómo planificar la jubilación y vivir de tus inversiones.",
+   "url": "https://www.amazon.es/s?k=libros+independencia+financiera+jubilacion&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "cripto": [
+  {
+   "nombre": "Monederos físicos de criptomonedas",
+   "texto": "Guarda tus criptos fuera del exchange.",
+   "url": "https://www.amazon.es/s?k=hardware+wallet+criptomonedas&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "negocio": [
+  {
+   "nombre": "Libros para emprender",
+   "texto": "Ideas, finanzas y gestión para tu negocio.",
+   "url": "https://www.amazon.es/s?k=libros+emprender+negocio&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  },
+  {
+   "nombre": "Calculadoras financieras y de oficina",
+   "texto": "Calculadoras de mesa y financieras para el día a día.",
+   "url": "https://www.amazon.es/s?k=calculadora+financiera&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "impuestos": [
+  {
+   "nombre": "Libros sobre impuestos y la renta",
+   "texto": "Entiende el IRPF, el IVA y tus obligaciones fiscales.",
+   "url": "https://www.amazon.es/s?k=libro+impuestos+IRPF+autonomos&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "trabajo": [
+  {
+   "nombre": "Libros para negociar tu sueldo",
+   "texto": "Consigue una subida y mejora tu carrera.",
+   "url": "https://www.amazon.es/s?k=libro+negociar+salario+carrera+profesional&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "familia": [
+  {
+   "nombre": "Organizadores de gastos de casa",
+   "texto": "Libretas y planificadores para la economía familiar.",
+   "url": "https://www.amazon.es/s?k=planificador+gastos+casa+familia&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "rapidas": [
+  {
+   "nombre": "Calculadoras de mesa",
+   "texto": "Calculadoras sencillas y científicas para casa y oficina.",
+   "url": "https://www.amazon.es/s?k=calculadora+de+mesa&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "divisas": [
+  {
+   "nombre": "Guías de viaje y cambio de moneda",
+   "texto": "Prepara tu viaje y ahorra en comisiones.",
+   "url": "https://www.amazon.es/s?k=guia+viaje+ahorrar+dinero&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ],
+ "vehiculos": [
+  {
+   "nombre": "Accesorios para el coche",
+   "texto": "Soportes, cargadores y kits de emergencia más vendidos.",
+   "url": "https://www.amazon.es/s?k=accesorios+coche+mas+vendidos&tag=cuadra26-21",
+   "boton": "Ver en Amazon",
+   "paises": [
+    "es"
+   ]
+  }
+ ]
+}

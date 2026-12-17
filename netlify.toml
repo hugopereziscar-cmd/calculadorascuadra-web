@@ -1,0 +1,6 @@
+# La web ya no se publica en Netlify (ahora GitHub Pages). Se omiten todas las compilaciones
+# para no gastar créditos del plan gratis.
+[build]
+  command = "node gen.js https://calculadorascuadra.com"
+  publish = "out"
+  ignore = "exit 0"

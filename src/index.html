@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23ffa3b5"/%3E%3Cstop offset="1" stop-color="%23ff7896"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="16" fill="url%28%23g%29"/%3E%3Cg stroke="%231a0f1f" stroke-width="5" stroke-linecap="round"%3E%3Cpath d="M16 21h13M22.5 14.5v13M35 21h13M16 43h13M35 39h13M35 47h13"/%3E%3C/g%3E%3C/svg%3E">
+<title>Cuadra calculadoras</title>
+<meta name="claude:search" content="Web de calculadoras financieras gratuitas en español llamada Cuadra. Se busca una calculadora o se elige país y tema, y se calculan intereses, hipotecas, préstamos, sueldos, impuestos, inversión, ahorro y cuentas rápidas. Diseño oscuro color ciruela con acentos rosa, tarjetas por tema y calculadoras que funcionan al momento. Cada calculadora tiene texto explicativo, ejemplo, preguntas frecuentes y versión para cada país. Incluye un panel privado del propietario con visitas, ingresos estimados y una fábrica en cuatro pasos que detecta qué trae visitas, busca ideas parecidas, crea y revisa calculadoras con Claude y las publica. Parecido a un portal de calculadoras online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--p1:#24162a;--p2:#2f1e36;--ln:#3e2b46;--ink:#fff;--mut:#c9bcd2;--ac:#ff8fa3;--du:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(34px,5.4vw,56px);letter-spacing:-.02em}
+h2{font-weight:500;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em}
+h3{font-weight:500;font-size:19px}
+.w{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.band+.band{border-top:1px solid var(--ln)}
+.mut{color:var(--mut)}
+button,input,select{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* cabecera */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px "Inter Tight",sans-serif;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mut)}
+nav a:hover{color:var(--ink);background:var(--p1)}
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{font-size:18px;max-width:34em;margin:18px 0 26px}
+.find{display:flex;flex-direction:column;gap:12px;max-width:520px;position:relative}
+.find input,.find select,.f input,.f select{width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--p1)}
+.find input{padding-left:44px;background:var(--p1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23c9bcd2' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") 14px 50% no-repeat}
+.find label{font-size:14px;color:var(--mut)}
+.sug{position:absolute;top:50px;left:0;right:0;background:var(--p2);border:1px solid var(--ln);border-radius:10px;overflow:hidden;z-index:4;box-shadow:0 16px 40px #0008}
+.sug a{display:block;padding:12px 14px;text-decoration:none;border-bottom:1px solid var(--ln)}
+.sug a:hover,.sug a:focus{background:var(--ln)}
+.sug small{display:block;color:var(--mut)}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font:300 34px "Inter Tight",sans-serif;color:var(--ac)}
+.stats span{font-size:14px;color:var(--mut)}
+/* calculadora */
+.calc{background:var(--p1);border:1px solid var(--ln);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.calc .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.calc .top a{font-size:14px;color:var(--ac)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.cg.solo{grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px){.cg{grid-template-columns:minmax(0,1fr)}}
+.fs{display:grid;gap:12px;align-content:start}
+.f label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.f div{position:relative}
+.f span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px;pointer-events:none}
+.f input[type=number]{padding-right:52px}
+.res{display:grid;gap:10px;align-content:start}
+.r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.r b{font-weight:600;text-align:right;white-space:nowrap}
+.r.main{display:block;border:0;background:var(--p2);border-radius:12px;padding:16px}
+.r.main span{font-size:14px;color:var(--mut);display:block}
+.r.main b{display:block;text-align:left;font:300 clamp(30px,4vw,42px) "Inter Tight",sans-serif;color:var(--ac);white-space:normal}
+.note{font-size:14px;color:var(--mut);margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:18px}
+.bars div{flex:1;display:flex;flex-direction:column-reverse;height:100%}
+.bars i{display:block;background:var(--du);border-radius:2px 2px 0 0}
+.bars i+i{background:var(--ac)}
+.lg{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--du)}
+.lg i.a{background:var(--ac)}
+/* tarjetas */
+.hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.hd p{margin:8px 0 0;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.card{display:block;text-decoration:none;background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:18px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--ac);transform:translateY(-2px)}
+.card p{margin:6px 0 0;font-size:15px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--p2);color:var(--mut);margin-bottom:10px}
+.tag.c{background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac)}
+.pais{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.pais button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--p1);cursor:pointer;text-align:left}
+.pais button small{color:var(--mut);font-size:13px}
+.pais button[aria-pressed=true]{border-color:var(--ac);background:var(--p2)}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.tema{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:22px}
+.tema h3{display:flex;justify-content:space-between;gap:10px}
+.tema h3 small{font:500 14px Inter,sans-serif;color:var(--ac)}
+.tema p{margin:6px 0 12px;font-size:15px;color:var(--mut)}
+.tema ul{list-style:none;margin:0;padding:0}
+.tema li a{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln);text-decoration:none;font-size:15px}
+.tema li a:hover{color:var(--ac)}
+.tema{display:flex;flex-direction:column}
+.tema h3{min-height:2.5em;align-items:flex-start}
+.tema h3 small{background:rgba(255,143,163,.12);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.tema p{min-height:3.1em}
+.tema details summary{cursor:pointer;list-style:none;padding:10px 0;border-top:1px solid var(--ln);font-size:14px;font-weight:600;color:var(--ac)}
+.tema details summary::-webkit-details-marker{display:none}
+.tema details[open] summary .ab,.tema details:not([open]) summary .ce{display:none}
+
+.tema li a::after{content:"→";color:var(--mut)}
+/* preguntas */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:720px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:0 18px}
+summary{cursor:pointer;padding:16px 0;font-weight:500;min-height:44px}
+details p{margin:0 0 16px;color:var(--mut)}
+/* vista calculadora */
+.crumb{font-size:14px;color:var(--mut);margin-bottom:14px}
+.crumb a{color:var(--mut)}
+.how{margin-top:22px;background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:18px 20px}
+.how p{margin:6px 0 0;color:var(--mut)}.how+.how{margin-top:14px}.how ol{color:var(--mut);margin:10px 0 0;padding-left:22px}.how details{background:var(--p2);margin-top:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--ln);background:var(--p2);cursor:pointer}
+.btn:hover{border-color:var(--ac)}
+footer{background:#130b17;border-top:1px solid var(--ln);font-size:15px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+@media(max-width:720px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+footer h3{font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{padding:4px 0}
+footer a{color:var(--mut);text-decoration:none}
+footer a:hover{color:var(--ac)}
+[hidden]{display:none!important}
+.ad{margin:22px 0;min-height:100px;border:1px dashed var(--ln);border-radius:12px;display:grid;place-items:center;font-size:13px;color:var(--mut)}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--p2);color:var(--mut);white-space:nowrap}
+.chip.ok{background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac)}
+.chip.ko{background:#5a1f2a;color:#ffc2cc}
+/* ===== v2 elegante ===== */
+:root{--bg:#120b16;--p1:#1a1120;--p2:#231729;--ln:#2d2033;--ink:#f7f2f9;--mut:#ab9db5;--ac:#ff8fa3}
+body{background:radial-gradient(1100px 520px at 50% -180px,#2b1532 0%,rgba(18,11,22,0) 72%) no-repeat,var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+header{background:rgba(18,11,22,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+header .w{min-height:68px}
+nav a{font-size:15px;color:var(--mut)}
+h1{font-weight:500;letter-spacing:-.035em}
+h2{font-weight:500;letter-spacing:-.028em}
+h3{letter-spacing:-.01em}
+.band+.band{border-top:1px solid rgba(255,255,255,.05)}
+.card,.tema,.calc,.how,details,.find input,.f input,.f select{border-color:rgba(255,255,255,.08)}
+.card,.tema,.calc,.how{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
+.card{border-radius:16px;padding:20px}
+.card:hover{border-color:rgba(255,143,163,.45);box-shadow:0 14px 34px -16px rgba(255,143,163,.35)}
+.card h3{font-size:18px}
+.tag{background:rgba(255,255,255,.06);font-size:12px;letter-spacing:.02em}
+.tema{border-radius:18px;padding:24px}
+.tema li a{border-top-color:rgba(255,255,255,.06)}
+details{background:rgba(255,255,255,.025)}
+.ad{min-height:90px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.015);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6e6077}
+.kick{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+.hd p.mut{font-size:16px}
+/* portada */
+.hero2{text-align:center;padding-block:clamp(56px,8vw,112px) clamp(44px,5vw,72px)}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);padding:7px 14px;border:1px solid rgba(255,255,255,.09);border-radius:99px;background:rgba(255,255,255,.03)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+.hero2 h1{max-width:14em;margin:24px auto 0;font-size:clamp(38px,6.2vw,70px);line-height:1.02}
+.hero2 h1 em{font-style:normal;background:linear-gradient(90deg,#ff8fa3,#ffc4a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 .sub{font-size:clamp(16px,1.6vw,19px);color:var(--mut);max-width:34em;margin:20px auto 32px}
+.hero2 .find{margin:0 auto;max-width:640px}
+.hero2 .find input{min-height:60px;border-radius:16px;font-size:17px;padding-left:50px;background-color:var(--p2);background-position:18px 50%;box-shadow:0 24px 60px -24px rgba(0,0,0,.9)}
+.hero2 .sug{top:66px;text-align:left}
+.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.quick span{font-size:14px;color:#7f7089;padding:7px 4px}
+.quick a{font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.09);text-decoration:none;color:var(--mut);transition:color .15s,border-color .15s}
+.quick a:hover{color:var(--ink);border-color:var(--ac)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:10px}
+.tile{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);text-decoration:none;transition:border-color .15s,background .15s}
+.tile:hover{border-color:rgba(255,143,163,.45);background:rgba(255,143,163,.05)}
+.tile .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(255,143,163,.11);color:var(--ac);flex:none}
+.tile b{display:block;font-weight:500;font-size:15px;line-height:1.25}
+.tile small{color:var(--mut);font-size:13px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.feat{padding:24px;border-radius:18px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.feat .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(255,143,163,.11);color:var(--ac)}
+.feat b{display:block;font:500 19px "Inter Tight",sans-serif;margin:16px 0 6px}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+/* página de calculadora */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
+@media(max-width:1000px){.lay{grid-template-columns:minmax(0,1fr)}.aside2{position:static!important}}
+.aside2{position:sticky;top:88px;display:grid;gap:14px}
+.box{padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025)}
+.box h3{font-size:15px;margin-bottom:10px}
+.box a{display:block;padding:9px 0;border-top:1px solid rgba(255,255,255,.06);text-decoration:none;font-size:14px;color:var(--mut)}
+.box a:hover{color:var(--ac)}
+.box .f{margin:0}
+.crumb{font-size:13px;letter-spacing:.01em}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--ac)}
+.lead{font-size:18px;color:var(--mut);margin:14px 0 26px;max-width:44em}
+.how{border-radius:18px;padding:24px 26px}
+.how h2{font-size:22px!important;margin-bottom:4px}
+.r.main{background:linear-gradient(135deg,rgba(255,143,163,.14),rgba(255,196,166,.06));border:1px solid rgba(255,143,163,.2)}
+.btn{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.paises{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.paises a{font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:var(--mut)}
+.paises a:hover{color:var(--ink);border-color:var(--ac)}
+/* pie */
+footer{background:#0d0810;border-top:1px solid rgba(255,255,255,.06)}
+footer .cols{grid-template-columns:1.6fr 1fr 1fr 1fr}
+@media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+.tema details{background:none;border:0;border-radius:0;padding:0}
+.tema details summary{min-height:0}
+footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);font-size:13px;color:#7a6c84;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+@media(max-width:900px){.fab{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.box h3{margin-bottom:12px}
+.ctl{display:grid;gap:12px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ac)}
+.btn.pri{background:var(--ac);color:#1a0f1f;border-color:var(--ac);font-weight:600}
+.btn:disabled{opacity:.5;cursor:wait}
+.kp{display:flex;gap:28px;flex-wrap:wrap;margin:4px 0 22px}
+.kp b{display:block;font:300 40px "Inter Tight",sans-serif;color:var(--ac);line-height:1.1}
+.kp span{font-size:14px;color:var(--mut)}
+.line{display:grid;gap:8px}
+.it{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.it .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.it p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.it .btns{margin-top:10px}
+.it .btn{min-height:40px;padding:8px 12px;font-size:14px}
+.st{font-size:14px;color:var(--mut);min-height:22px;margin:0}
+.log{font-size:14px;color:var(--mut);max-height:180px;overflow:auto;margin:12px 0 0;padding:0;list-style:none}
+.log li{padding:4px 0;border-top:1px solid var(--ln)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.ptop .btn{text-decoration:none;display:inline-flex;align-items:center}
+.ptop p{margin:8px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.steps .box{display:grid;gap:12px;align-content:start}
+.rank{margin:0;padding-left:22px;font-size:15px}
+.rank li{padding:4px 0}.rank b{color:var(--ac);font-weight:600}
+textarea{width:100%;font:13px/1.5 ui-monospace,monospace;color:var(--ink);background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px;resize:vertical}
+.vb{display:flex;align-items:flex-end;gap:4px;height:160px}
+.vb div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
+.vb i{display:block;width:100%;background:var(--du);border-radius:3px 3px 0 0;min-height:2px}
+.vb em{font-style:normal;font-size:12px;color:var(--ac);min-height:16px}
+.vx{display:flex;gap:4px;font-size:12px;color:var(--mut);margin-top:4px}.vx span{flex:1;text-align:center}
+body.priv header,body.priv footer{display:none}
+/* dashboard privado */
+body.priv{background:#0a0a0a}
+.dash{--bg:#0a0a0a;--p1:#121212;--p2:#1a1a1a;--ln:#232323;--ink:#f4f4f4;--mut:#8b8b8b;--ac:#ff6a2b;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.dash h1{font:600 24px/1.2 Inter,sans-serif;letter-spacing:-.01em}
+.dash h3{font:600 15px Inter,sans-serif}
+.side{background:#0e0e0e;border-right:1px solid var(--ln);padding:16px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh}
+.sh{display:flex;align-items:center;gap:10px;padding:4px 6px}
+.sh b{font-size:17px;flex:1}
+.lg2{width:30px;height:30px;border-radius:8px;background:var(--ac);display:grid;place-items:center}
+.bell{position:relative;width:36px;height:36px;border-radius:9px;border:1px solid var(--ln);background:var(--p1);color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.bell i{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--ac);color:#fff;font:600 11px/18px Inter;font-style:normal;text-align:center;padding:0 4px}
+.ss{position:relative;display:flex;align-items:center;gap:8px;background:var(--p1);border:1px solid var(--ln);border-radius:9px;padding:0 10px;color:var(--mut)}
+.ss input{flex:1;background:none;border:0;min-height:38px;font-size:14px;color:var(--ink);outline:0}
+.ss kbd{font:11px Inter;border:1px solid var(--ln);border-radius:5px;padding:1px 5px}
+.dsug{position:absolute;top:42px;left:0;right:0;background:var(--p2);border:1px solid var(--ln);border-radius:9px;z-index:9;overflow:hidden}
+.dsug a{display:block;padding:9px 12px;font-size:14px;text-decoration:none}.dsug a:hover{background:var(--ln)}
+.sl{margin:10px 8px 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#666}
+.sn{display:grid;gap:2px}
+.sn button{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:0;border-radius:9px;background:none;color:#bdbdbd;font-size:15px;cursor:pointer;text-align:left}
+.sn button:hover{background:var(--p1)}
+.sn button.on{background:linear-gradient(90deg,#2a1a12,#1a1310);color:#fff;box-shadow:inset 0 0 0 1px #3a2418}
+.sn button.on svg{color:var(--ac)}
+.dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#3a3a3a}.dot.on{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.who{margin-top:auto;display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--p1);border-radius:11px;padding:10px}
+.who div{flex:1}.who b{display:block;font-size:14px}.who small{color:var(--mut);font-size:12px}
+.who a{color:var(--mut);text-decoration:none;font-size:18px;padding:6px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font:600 13px Inter}
+.vw{display:grid;gap:16px;align-content:start}.vw[hidden]{display:none}
+.main{position:relative;padding:18px 22px 40px;display:grid;gap:16px;align-content:start}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--ln)}
+.bc{margin:0 0 4px;font-size:13px;color:var(--mut)}.bc span{margin:0 4px}.upd{margin-left:10px!important}
+.tr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.db{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--ln);background:var(--p1);color:var(--ink);font-size:14px;cursor:pointer}
+.db:hover{border-color:#3a3a3a}.db.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600;justify-content:center}
+.db:disabled{opacity:.5;cursor:wait}
+.seg{display:flex;background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);font-size:14px;min-height:32px;padding:0 12px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#2a1a12;color:#fff;box-shadow:inset 0 0 0 1px #4a2a18}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#3ddc84;border:1px solid #1f4a30;background:#0f2418;border-radius:99px;padding:6px 12px}
+.live i{width:6px;height:6px;border-radius:50%;background:#3ddc84}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ln);border-radius:12px;background:var(--p1)}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards>div{padding:18px 20px;border-left:1px solid var(--ln);display:grid;gap:6px;align-content:start}
+.cards>div:first-child{border-left:0}
+.cards.two>div:nth-child(n+3){border-top:1px solid var(--ln)}.cards.two>div:nth-child(3){border-left:0}
+.ct{margin:0;font-size:13px;color:var(--mut)}
+.cards b{font:500 34px/1.1 Inter,sans-serif;letter-spacing:-.02em}.cards b.o{color:var(--ac)}
+.cards small{font-size:13px;color:var(--mut)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cc{border:1px solid var(--ln);border-radius:12px;background:var(--p1);padding:16px 18px}
+.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.up{font-size:12px;font-weight:600;color:#3ddc84;background:#0f2418;border:1px solid #1f4a30;border-radius:6px;padding:2px 8px}.up.dn{color:#ff8a8a;background:#2a1212;border-color:#4a1f1f}
+.lgd{margin-left:auto;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}.lgd::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--ac)}
+.bc2{display:flex;gap:8px;height:330px}
+.ax{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:#6b6b6b;text-align:right;padding-bottom:22px;padding-top:0;width:44px;flex:none}
+.ax span{transform:translateY(-50%)}.ax span:last-child{transform:none}
+.pl{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:22px}
+.pl>i{display:block;border-top:1px dashed #262626}
+.bs{position:absolute;inset:0 0 0 0;display:flex;gap:clamp(4px,1.6%,22px);padding:0 4px}
+.b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;padding-bottom:22px;cursor:default}
+.b em{font-style:normal;font-size:12px;font-weight:600;color:#ddd;margin-bottom:4px;white-space:nowrap}
+.b s{display:block;width:min(100%,64px);background:linear-gradient(180deg,#ff8a4c,#ff5a14);border-radius:6px 6px 2px 2px;min-height:2px;text-decoration:none}
+.b:hover s{filter:brightness(1.15)}
+.b span{position:absolute;bottom:0;font-size:11px;color:#8b8b8b;white-space:nowrap}
+.bs:has(.b:nth-child(15)) .b em{font-size:10px}.bs:has(.b:nth-child(15)) .b span{display:none}.bs:has(.b:nth-child(15)) .b:nth-child(5n+1) span{display:block}
+
+.pop{border:1px solid #5a2a12;background:#141010;border-radius:12px;padding:14px;display:grid;gap:10px}.pop input,.pop select{width:100%;min-height:42px;border-radius:9px;border:1px solid var(--ln);background:var(--p2);padding:8px 12px;color:var(--ink)}.row2{display:flex;gap:10px}.row2 select{flex:1}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.fh h3{display:flex;align-items:center;gap:8px;font-size:16px}
+.db.sm{min-height:32px;font-size:13px;border-radius:99px;padding:0 14px}.db.sm.on{border-color:var(--ac);color:var(--ac)}
+.pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pills span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#a5a5a5;background:var(--p1);border:1px solid var(--ln);border-radius:9px;padding:8px 12px}
+.pills span.on{color:#fff;background:#2a1a12;border-color:#a8461c;box-shadow:0 0 0 1px #a8461c55}.pills span.on svg{color:var(--ac)}
+.pills b{color:#555;font-weight:400}.pills em{font-style:normal;font-size:13px;color:var(--mut);margin-left:auto}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:#0f0f0f;border:1px solid var(--ln);border-radius:12px;padding:10px;min-height:300px;display:flex;flex-direction:column;gap:8px}
+.col h4{margin:2px 2px 6px;font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:#8b8b8b;display:flex;justify-content:space-between}
+.col h4 small{font-size:11px;letter-spacing:0;text-transform:none;color:var(--ac);display:flex;align-items:center;gap:5px}.col h4 small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.col.ok h4{color:#3ddc84}
+.kc{background:#171717;border:1px solid #262626;border-radius:9px;padding:10px 12px;display:grid;gap:3px}
+.kc b{font-size:14px;font-weight:600;line-height:1.3}.kc span{font-size:12px;color:#7a7a7a}.kc i{font-style:normal;font-size:12px;color:#7a7a7a}
+.kc.w{border-color:#5a2a12;background:linear-gradient(180deg,#1d1410,#151110)}.kc.w i{color:var(--ac);font-weight:600}
+.kc.g{border-color:#1f4a30;background:linear-gradient(180deg,#0f1c15,#0e1511)}.kc.g i{color:#3ddc84;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.kc.w{animation:pul 1.6s ease-in-out infinite}}
+@keyframes pul{50%{border-color:#a8461c}}
+.act{width:100%;border-collapse:collapse;font-size:14px}
+.act th{text-align:left;font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:#777;padding:8px 6px;border-bottom:1px solid var(--ln)}
+.act td{padding:10px 6px;border-bottom:1px solid #1a1a1a;color:#ddd}.act td:first-child{color:#9a9a9a;font-variant-numeric:tabular-nums;white-space:nowrap}.act td:last-child{text-align:right;color:#777;white-space:nowrap}
+.srcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.src{border:1px solid var(--ln);border-radius:12px;background:var(--p1);padding:16px;display:grid;gap:8px;align-content:start}.src h4{margin:0;font:600 15px Inter,sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}.src p{margin:0;font-size:13px;color:var(--mut);line-height:1.45}.src code{font-size:12px;color:#ddd;background:var(--p2);padding:2px 6px;border-radius:5px}.src .row3{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.src a.go{font-size:13px;font-weight:600;color:#111;background:var(--ac);border-radius:8px;padding:7px 12px;text-decoration:none}.src select{min-height:34px;padding:4px 8px;font:13px Inter,sans-serif;border-radius:8px;border:1px solid var(--ln);background:var(--p2);color:var(--ink)}.src .bar{height:6px;border-radius:9px;background:var(--p2);overflow:hidden}.src .bar i{display:block;height:100%;background:var(--ac)}
+@media(max-width:900px){.srcs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.srcs{grid-template-columns:minmax(0,1fr)}}
+.pc{font-size:12px;font-weight:600;border-radius:6px;padding:3px 9px;color:#3ddc84;background:#0f2418;border:1px solid #1f4a30;white-space:nowrap}.pc.r{color:#ff8a8a;background:#2a1212;border-color:#4a1f1f}.pc.a{color:#ffb38a;background:#2a1a12;border-color:#5a2a12}
+.tip{position:absolute;z-index:20;pointer-events:none;background:#161616;border:1px solid #2e2e2e;border-radius:9px;padding:10px 12px;font-size:13px;min-width:170px;box-shadow:0 12px 30px #000a}
+.tip b{display:block;margin-bottom:4px}.tip p{margin:2px 0;display:flex;align-items:center;gap:6px}.tip p i{width:8px;height:8px;border-radius:2px;background:var(--ac)}
+.tip small{display:block;margin-top:6px;color:var(--ac)}
+.stp{gap:10px!important}.dash .f input,.dash .f select,.dash input[type=file]{width:100%;min-height:42px;border-radius:9px;border:1px solid var(--ln);background:var(--p2);padding:8px 12px;color:var(--ink)}
+.dash .it{background:var(--p2);border-color:var(--ln)}
+.dash .chip.ok{background:#2a1a12;color:var(--ac)}
+.dash .calc{background:var(--p2)}
+@media(max-width:1000px){.charts{grid-template-columns:minmax(0,1fr)}.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.four>div:nth-child(3){border-left:0}.cards.four>div:nth-child(n+3){border-top:1px solid var(--ln)}}
+@media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto}.sn{grid-template-columns:repeat(3,minmax(0,1fr))}.who{margin-top:0}
+ .cards,.cards.three,.cards.two,.cards.four{grid-template-columns:minmax(0,1fr)}.cards>div{border-left:0!important;border-top:1px solid var(--ln)}.cards>div:first-child{border-top:0}.bc2{height:260px}.main{padding:14px}}
+
+
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ff8fa3"/><path d="M8 10h6M11 7v6M17 10h6M8 20h6M17 18h6M17 22h6" stroke="#1a0f1f" stroke-width="2.4" stroke-linecap="round"/></svg>Cuadra</a>
+  <nav><a href="#panel" id="navPanel" hidden>Fábrica</a><a href="#mas-buscadas">Calculadoras</a><a href="#por-pais">Por país</a><a href="#por-tema">Por tema</a><a href="#preguntas">Ayuda</a></nav>
+</div></header>
+
+<main id="home">
+  <section class="band" id="inicio"><div class="w hero">
+    <div>
+      <h1>Haz que tus cuentas cuadren, en segundos</h1>
+      <p class="mut">Calculadoras gratuitas para tu dinero: sueldo, hipoteca, préstamos, inversión, impuestos y cuentas del día a día. Sin registro y sin que tus datos salgan del navegador.</p>
+      <div class="find">
+        <input id="q" type="search" placeholder="Busca una calculadora: hipoteca, IVA, porcentajes…" autocomplete="off" aria-label="Buscar calculadora">
+        <div class="sug" id="sug" hidden></div>
+        <label for="pais">Tu país (ajusta la moneda de los resultados)</label>
+        <select id="pais"></select>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div id="heroCalc"></div>
+  </div></section>
+
+  <section class="band" id="mas-buscadas"><div class="w">
+    <div class="hd"><div><h2>Las más usadas</h2><p class="mut">Las calculadoras que más se abren. Empieza por aquí si no sabes cuál necesitas.</p></div></div>
+    <div class="grid" id="top"></div>
+  </div></section>
+
+  <section class="band" id="recientes" hidden><div class="w">
+    <div class="hd"><div><h2>Recién creadas</h2><p class="mut">Calculadoras nuevas que se van sumando a la web.</p></div></div>
+    <div class="grid" id="nuevas"></div>
+  </div></section>
+
+  <div class="w"><div class="ad" aria-label="Publicidad">Publicidad</div></div>
+  <section class="band" id="por-pais"><div class="w">
+    <div class="hd"><div><h2>Por país</h2><p class="mut">Elige tu país y todas las calculadoras mostrarán los importes en tu moneda y con tu formato de números.</p></div></div>
+    <div class="pais" id="paises"></div>
+  </div></section>
+
+  <section class="band" id="por-tema"><div class="w">
+    <div class="hd"><div><h2>Por tema</h2><p class="mut">Todas las calculadoras, ordenadas por lo que quieres resolver.</p></div></div>
+    <div class="temas" id="temas"></div>
+  </div></section>
+
+  <section class="band" id="preguntas"><div class="w">
+    <div class="hd"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq">
+      <details open><summary>¿Valen para mi país?</summary><p>Sí. Son cálculos generales (intereses, cuotas, porcentajes, márgenes) que funcionan igual en cualquier país. Al elegir tu país cambian la moneda y el formato de los números.</p></details>
+      <details><summary>¿Cuánto cuestan?</summary><p>Nada. Todas son gratuitas, sin registro y sin límite de uso.</p></details>
+      <details><summary>¿Puedo fiarme de los resultados?</summary><p>Son orientativos. Usan fórmulas estándar, pero tu banco o tu asesor pueden aplicar comisiones, redondeos o impuestos que aquí no se tienen en cuenta.</p></details>
+      <details><summary>Quiero empezar a invertir, ¿por dónde empiezo?</summary><p>Prueba primero el <a href="#c-fondo-emergencia">fondo de emergencia</a> y después el <a href="#c-interes-compuesto">interés compuesto</a> para ver cómo crece una aportación mensual con el tiempo.</p></details>
+    </div>
+  </div></section>
+</main>
+
+<main id="panel" hidden>
+<div id="noOwner" class="w band"><h1>Zona privada</h1><p class="mut" style="font-size:18px" id="noOwnerTxt">Comprobando acceso…</p><p><a href="#inicio">Volver al inicio</a></p></div>
+<div id="fabUI" class="dash" hidden>
+  <aside class="side">
+    <div class="sh"><span class="lg2"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span><b>Mi panel</b>
+      <button class="bell" id="bell" aria-label="Avisos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></svg><i id="bellN" hidden></i></button></div>
+    <div class="ss"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="dq" type="search" placeholder="Buscar…" aria-label="Buscar calculadora"><kbd>⌘K</kbd><div class="dsug" id="dsug" hidden></div></div>
+    <p class="sl">Calculadoras</p>
+    <nav class="sn">
+      <button data-v="visitas" class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Visitas</button>
+      <button data-v="fabrica"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l6 4V9l6 4V5h6v16zM3 21h18"/></svg>Fábrica<i class="dot" id="fabDot"></i></button>
+      <button data-v="ingresos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Ingresos</button>
+    </nav>
+    <div class="who"><span class="av" id="av">TU</span><div><b id="whoN">Propietario</b><small>Administrador</small></div><a href="#inicio" aria-label="Ver la web pública" title="Ver la web pública">↗</a></div>
+  </aside>
+  <section class="main">
+    <div class="tb">
+      <div><p class="bc">Calculadoras <span>›</span> <span id="bcV">Visitas</span> <span class="upd" id="upd">Actualizado ahora</span></p><h1 id="vT">Visitas</h1></div>
+      <div class="tr"><button class="db" id="exp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>Exportar</span></button>
+        <div class="seg" id="per"><button data-d="7" class="on">7 días</button><button data-d="14">14 días</button><button data-d="30">30 días</button></div>
+        <span class="live"><i></i>En directo</span></div>
+    </div>
+
+    <div class="vw" id="v-visitas">
+      <div class="cards"><div><p class="ct">Calculadoras en la web</p><b id="kC">0</b><small id="kCs"></small></div><div><p class="ct">Visitas en total</p><b class="o" id="kV">0</b><small id="kVs"></small></div></div>
+      <div class="charts"><div class="cc"><div class="ch"><h3>Calculadoras en la web</h3><span class="up" id="dC"></span><span class="lgd">Al acabar cada día</span></div><div class="bc2" id="chC"></div></div>
+        <div class="cc"><div class="ch"><h3>Visitas por día</h3><span class="up" id="dV"></span><span class="lgd">Visitas registradas</span></div><div class="bc2" id="chV"></div></div></div>
+      <div class="cards two"><div><p class="ct">Calculadoras con más visitas</p><ol class="rank" id="topVis"></ol></div>
+        <div><p class="ct">Google Search Console</p><input id="gsc" type="file" accept=".csv,text/csv" aria-label="Subir CSV de Search Console"><p class="st" id="gscSt"></p><ol class="rank" id="gscTop"></ol></div></div>
+    </div>
+
+    <div class="vw" id="v-fabrica" hidden>
+      <div class="cards three" id="kp"></div>
+      <div class="fh"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff6a2b" stroke-width="2"><path d="M3 21V9l6 4V9l6 4V5h6v16zM3 21h18"/></svg>La fábrica, en directo</h3><span><button class="db sm" id="expW" title="Descarga calcs.json con todas las calculadoras publicadas para subirlo a GitHub">Descargar para la web</button> <button class="db sm" id="ind">Claude, con mis indicaciones</button></span></div>
+      <div class="pills" id="pills">
+        <span data-p="mira"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>Mira qué páginas traen visitas de Google</span><b>→</b>
+        <span data-p="busca"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Busca calculadoras parecidas</span><b>→</b>
+        <span data-p="crea"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7l3 3M5 19l9-9 3 3-9 9H5z"/></svg>Las crea y las revisa</span><b>→</b>
+        <span data-p="publica"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19c4-1 6-3 7-7l5-5c1-1 3-1 3-1s0 2-1 3l-5 5c-4 1-6 3-7 7zM9 15l-4 4"/></svg>Las publica y avisa a Google</span>
+        <em id="fState"></em>
+      </div>
+      <div class="kan" id="kan"></div>
+      <div class="fh"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff6a2b" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Actividad</h3></div>
+      <div class="scroll"><table class="act"><thead><tr><th>Hora</th><th>Qué ha hecho</th><th>Estado</th><th></th></tr></thead><tbody id="actB"></tbody></table></div>
+      <div class="pop" id="pop" hidden><p class="ct">Dile a Claude qué calculadora quieres o cómo trabajar</p><input id="pIdea" type="text" placeholder="Por ejemplo: calculadora de finiquito, o más de hipotecas"><div class="row2"><select id="pRit" aria-label="Ritmo"><option value="i">Al instante, sin parar</option><option value="5">Una cada 5 minutos</option><option value="15">Una cada 15 minutos</option><option value="60">Una cada hora</option></select><button class="db pri" id="pGo">Enviar</button></div><p class="st" id="pSt"></p></div>
+      <div id="ajustes" class="vw" style="display:none!important">
+      <div class="cards two">
+        <div class="stp"><p class="ct">Buscar calculadoras parecidas</p><p class="st">Claude propone calculadoras parecidas a las que más visitas traen.</p><button class="db pri" id="fIdeas">Buscar ideas nuevas</button><p class="st" id="ideaSt"></p><div class="line" id="ideas"></div></div>
+        <div class="stp"><p class="ct">Crear y revisar</p><p class="st">Se programa, se prueba con tres juegos de valores y un segundo Claude revisa las fórmulas.</p>
+          <div class="f"><label for="fIdea">Idea propia (opcional)</label><input id="fIdea" type="text" placeholder="Por ejemplo: cuánto cuesta tener un perro al año"></div>
+          <button class="db pri" id="fGo">Crear la siguiente</button><p class="st" id="fSt"></p><div id="fPrev"></div></div>
+        <div class="stp"><p class="ct">Ritmo automático</p>
+          <label class="chk"><input type="checkbox" id="fAuto"> Fabricar sola mientras el panel esté abierto</label>
+          <div class="f"><label for="fRit">Ritmo</label><select id="fRit"><option value="i">Al instante, sin parar</option><option value="5" selected>Una cada 5 minutos</option><option value="15">Una cada 15 minutos</option><option value="60">Una cada hora</option><option value="0">Repartir el presupuesto en la semana</option></select></div>
+          <div class="f"><label for="fBud">Máximo por semana</label><div><input id="fBud" type="number" min="1" max="5000" value="2016"><span>/sem.</span></div></div>
+          <p class="st" id="budSt"></p><ul class="log" id="fLog"></ul></div>
+        <div class="stp"><p class="ct">Publicar y avisar a Google</p>
+          <label class="chk"><input type="checkbox" id="fPub" checked> Publicar sola si pasa las pruebas y la revisión</label>
+          <div class="f"><label for="dom">Tu dominio</label><input id="dom" type="text" placeholder="https://tudominio.com"></div>
+          <textarea id="smap" readonly rows="5" aria-label="Sitemap"></textarea><button class="db" id="smapCopy">Copiar sitemap</button></div>
+      </div>
+      <div class="cards"><div style="grid-column:1/-1"><p class="ct">Cadena de producción</p><div class="line" id="fLine"><p class="st">Todavía no hay calculadoras fabricadas.</p></div></div></div>
+    </div>
+    </div>
+
+    <div class="vw" id="v-ingresos" hidden>
+      <div class="cards three"><div><p class="ct">Ingresos estimados</p><b class="o" id="iT">0</b><small id="iTs"></small></div><div><p class="ct">Anuncios</p><b id="iA">0</b><small id="iAs"></small></div><div><p class="ct">Afiliados</p><b id="iF">0</b><small id="iFs"></small></div></div>
+      <div class="charts"><div class="cc" style="grid-column:1/-1"><div class="ch"><h3>Ingresos por día</h3><span class="up" id="dI"></span><span class="lgd">Estimación</span></div><div class="bc2" id="chI"></div></div></div>
+      <div class="ch" style="margin:26px 0 12px"><h3>Tus fuentes de ingresos</h3><span class="lgd">Pulsa «Abrir» para ver lo que has ganado en cada una</span></div>
+      <div class="srcs" id="srcs"></div>
+      <div class="ch" style="margin:26px 0 12px"><h3>Ingresos reales de <span id="mesN"></span></h3><span class="lgd">Apunta lo que diga cada web; se guarda en tu panel</span></div>
+      <div class="cards four" id="realC"><div class="f"><label for="rAds">Google AdSense (€)</label><input id="rAds" type="number" step="any" min="0" placeholder="0"></div><div class="f"><label for="rAmz">Amazon Afiliados (€)</label><input id="rAmz" type="number" step="any" min="0" placeholder="0"></div><div class="f"><label for="rAwin">Awin (€)</label><input id="rAwin" type="number" step="any" min="0" placeholder="0"></div><div><p class="ct">Total real del mes</p><b class="o" id="rTot">0 €</b><small id="rHist"></small></div></div>
+      <div class="ch" style="margin:26px 0 12px"><h3>Fórmula de la estimación</h3></div>
+      <div class="cards three"><div class="f"><label for="rpm">Anuncios: € por cada 1.000 visitas</label><input id="rpm" type="number" step="any" value="3"></div><div class="f"><label for="ctr">Visitas que pulsan un afiliado (%)</label><input id="ctr" type="number" step="any" value="1"></div><div class="f"><label for="cpc">€ por clic de afiliado</label><input id="cpc" type="number" step="any" value="0.10"></div></div>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+  </section>
+</div>
+</main>
+
+<main id="view" hidden><section class="band"><div class="w" id="viewIn"></div></section></main>
+
+<footer class="band"><div class="w">
+  <div class="cols">
+    <div><a class="logo" href="#inicio" style="margin-bottom:10px">Cuadra</a><p class="mut">Los resultados son orientativos y no son asesoramiento financiero, fiscal ni de inversión. Todo se calcula en tu navegador: no guardamos tus datos ni usamos cookies.</p></div>
+    <div><h3>Temas</h3><ul id="fTemas"></ul></div>
+    <div><h3>Navegar</h3><ul><li><a href="#mas-buscadas">Las más usadas</a></li><li><a href="#por-pais">Por país</a></li><li><a href="#por-tema">Por tema</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul></div>
+  </div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const PAISES=[['es','España','EUR','es-ES'],['mx','México','MXN','es-MX'],['ar','Argentina','ARS','es-AR'],['co','Colombia','COP','es-CO'],['cl','Chile','CLP','es-CL'],['pe','Perú','PEN','es-PE'],['ve','Venezuela','VES','es-VE'],['ec','Ecuador','USD','es-EC'],['bo','Bolivia','BOB','es-BO'],['uy','Uruguay','UYU','es-UY'],['py','Paraguay','PYG','es-PY'],['gt','Guatemala','GTQ','es-GT'],['cr','Costa Rica','CRC','es-CR'],['do','Rep. Dominicana','DOP','es-DO'],['pa','Panamá','USD','es-PA'],['hn','Honduras','HNL','es-HN'],['sv','El Salvador','USD','es-SV'],['ni','Nicaragua','NIO','es-NI'],['us','Estados Unidos','USD','es-US'],['ad','Andorra','EUR','es-ES']];
+let P=PAISES.find(p=>p[0]===store.get('cuadra-pais','es'))||PAISES[0];
+
+const money=v=>isFinite(v)?new Intl.NumberFormat(P[3],{style:'currency',currency:P[2],maximumFractionDigits:Math.abs(v)>=1000?0:2}).format(v):'—';
+const num=(v,d=2)=>isFinite(v)?new Intl.NumberFormat(P[3],{maximumFractionDigits:d}).format(v):'—';
+const pct=v=>isFinite(v)?num(v,2)+' %':'—';
+const sym=()=>new Intl.NumberFormat(P[3],{style:'currency',currency:P[2]}).formatToParts(0).find(x=>x.type==='currency').value;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const cuota=(C,i,n)=>{const r=i/1200;return r?C*r/(1-(1+r)**-n):C/n};
+
+const TEMAS=[
+ ['trabajo','Nómina y trabajo','Sueldo por hora, subidas, tarifas de autónomo.'],
+ ['impuestos','Impuestos','IVA, retenciones y facturas.'],
+ ['jubilacion','Jubilación e independencia financiera','Cuánto necesitas para dejar de depender del sueldo.'],
+ ['inversion','Inversión y bolsa','Intereses, rentabilidad y crecimiento de tu dinero.'],
+ ['negocio','Negocio y emprendimiento','Márgenes, punto de equilibrio y proyectos.'],
+ ['vivienda','Hipotecas y vivienda','Cuota, precio máximo y comprar o alquilar.'],
+ ['ahorro','Ahorro y presupuesto','Presupuesto, colchón y gastos de casa.'],
+ ['prestamos','Préstamos y deudas','Cuotas, tarjetas y nivel de endeudamiento.'],
+ ['cripto','Criptomonedas','Ganancias y precio medio de compra.'],
+ ['rapidas','Cuentas rápidas','Porcentajes, regla de tres y fechas.'],
+ ['divisas','Divisas','Cambio entre monedas.'],
+ ['familia','Familia y hogar','Repartir gastos y planificar en pareja.'],
+ ['vehiculos','Vehículos y transporte','Combustible, eléctrico o gasolina.']
+];
+
+const sel=(o)=>({t:'s',o});
+const BASE=[
+ {id:'interes-compuesto',t:'inversion',n:'Interés compuesto',d:'Cuánto tendrás si inviertes una cantidad y aportas cada mes.',
+  f:[['ini','Capital inicial',5000,'m'],['ap','Aportación mensual',200,'m'],['i','Interés anual',6,'%'],['y','Años',20,'años']],
+  c:v=>{let b=v.ini,a=v.ini,r=v.i/1200,bars=[];const Y=Math.min(Math.max(Math.round(v.y),0),60);for(let y=1;y<=Y;y++){for(let m=0;m<12;m++){b=b*(1+r)+v.ap;a+=v.ap}bars.push([a,b-a])}
+   return{r:[['Capital final',money(b)],['Total aportado',money(a)],['Intereses ganados',money(b-a)],['Multiplicas tu dinero por',num(b/a,2)+'x']],bars,lg:['Aportado','Intereses']}},
+  h:'Cada mes el saldo crece al interés anual dividido entre 12 y después se suma la aportación. Los intereses generan a su vez intereses.'},
+ {id:'porcentajes',t:'rapidas',n:'Porcentajes',d:'El X % de una cifra, qué porcentaje es una cifra de otra y subidas o bajadas.',
+  f:[['p','Porcentaje',21,'%'],['b','De la cifra',250,''],['a','¿Qué % es…',30,''],['c','…de esta cifra?',120,'']],
+  c:v=>({r:[[`${num(v.p)} % de ${num(v.b)}`,num(v.b*v.p/100)],[`${num(v.a)} es de ${num(v.c)} el`,pct(v.a/v.c*100)],[`${num(v.b)} + ${num(v.p)} %`,num(v.b*(1+v.p/100))],[`${num(v.b)} − ${num(v.p)} %`,num(v.b*(1-v.p/100))],[`De ${num(v.c)} a ${num(v.a)} hay una variación de`,pct((v.a-v.c)/v.c*100)]]}),
+  h:'X % de B = B × X / 100. Qué porcentaje es A de C = A / C × 100.'},
+ {id:'regla-de-tres',t:'rapidas',n:'Regla de tres',d:'Si A es a B, ¿cuánto es C? Directa e inversa.',
+  f:[['a','Si A',3,''],['b','corresponde a B',12,''],['c','entonces C',5,'']],
+  c:v=>({r:[['Directa: C corresponde a',num(v.b*v.c/v.a,4)],['Inversa: C corresponde a',num(v.a*v.b/v.c,4)]]}),
+  h:'Directa: X = B × C / A (si una sube, la otra también). Inversa: X = A × B / C (si una sube, la otra baja, como obreros y días de trabajo).'},
+ {id:'dias-entre-fechas',t:'rapidas',n:'Días entre fechas',d:'Días naturales, semanas y días laborables entre dos fechas.',
+  f:[['d1','Desde',today(),'d'],['d2','Hasta',addDays(today(),90),'d']],
+  c:v=>{const a=pd(v.d1),b=pd(v.d2);const n=Math.round((b-a)/864e5);let l=0;if(Math.abs(n)<200000){const s=n<0?b:a,e=n<0?a:b,d=new Date(s);while(d<e){const w=d.getDay();if(w&&w<6)l++;d.setDate(d.getDate()+1)}}
+   return{r:[['Días naturales',num(Math.abs(n),0)],['Semanas',num(Math.abs(n)/7,1)],['Días laborables (lunes a viernes)',num(l,0)],['Meses aproximados',num(Math.abs(n)/30.44,1)]]}},
+  h:'Se cuentan los días desde la primera fecha, sin incluir la última. Los días laborables no descuentan festivos.'},
+ {id:'descuento',t:'rapidas',n:'Descuentos y rebajas',d:'Precio final tras uno o dos descuentos encadenados.',
+  f:[['p','Precio original',80,'m'],['d','Descuento',30,'%'],['d2','Segundo descuento',10,'%']],
+  c:v=>{const f=v.p*(1-v.d/100)*(1-v.d2/100);return{r:[['Precio final',money(f)],['Ahorras',money(v.p-f)],['Descuento real total',pct((1-f/v.p)*100)]]}},
+  h:'Los descuentos encadenados se multiplican: un 30 % y luego un 10 % no es un 40 %, es un 37 %.'},
+ {id:'iva',t:'impuestos',n:'IVA: añadir y quitar',d:'Calcula el precio con IVA o desglosa el IVA de un total.',
+  f:[['b','Importe',100,'m'],['i','Tipo de IVA',21,'%']],
+  c:v=>({r:[['Total con IVA',money(v.b*(1+v.i/100))],['IVA a añadir',money(v.b*v.i/100)],['Si el importe ya lleva IVA, la base es',money(v.b/(1+v.i/100))],['…y el IVA incluido es',money(v.b-v.b/(1+v.i/100))]]}),
+  h:'Con IVA = base × (1 + tipo/100). Para quitarlo se divide, no se resta: base = total / (1 + tipo/100).'},
+ {id:'factura-autonomo',t:'impuestos',n:'Factura de autónomo',d:'Total de una factura con IVA y retención de IRPF.',
+  f:[['b','Base imponible',1000,'m'],['i','IVA',21,'%'],['r','Retención',15,'%']],
+  c:v=>({r:[['Total a cobrar',money(v.b*(1+v.i/100-v.r/100))],['IVA repercutido',money(v.b*v.i/100)],['Retención',money(-v.b*v.r/100)],['Base imponible',money(v.b)]]}),
+  h:'Total = base + IVA − retención. El IVA y la retención se calculan siempre sobre la base.'},
+ {id:'cuota-hipoteca',t:'vivienda',n:'Cuota de hipoteca',d:'Cuota mensual, intereses totales y lo que acabas pagando.',
+  f:[['p','Precio de la vivienda',250000,'m'],['e','Entrada',50000,'m'],['i','Interés anual',3,'%'],['y','Plazo',30,'años']],
+  c:v=>{const C=v.p-v.e,n=v.y*12,q=cuota(C,v.i,n);return{r:[['Cuota mensual',money(q)],['Importe del préstamo',money(C)],['Intereses totales',money(q*n-C)],['Total pagado al banco',money(q*n)],['Financias el',pct(C/v.p*100)]]}},
+  h:'Sistema francés: cuota = C × r / (1 − (1 + r)^−n), con r el interés mensual y n el número de meses. No incluye seguros ni gastos de compra.'},
+ {id:'hipoteca-maxima',t:'vivienda',n:'Qué hipoteca me puedo permitir',d:'El préstamo máximo según tus ingresos y deudas.',
+  f:[['in','Ingresos netos al mes',3000,'m'],['de','Otras deudas al mes',200,'m'],['es','Esfuerzo máximo',35,'%'],['i','Interés anual',3,'%'],['y','Plazo',30,'años']],
+  c:v=>{const q=Math.max(v.in*v.es/100-v.de,0),r=v.i/1200,n=v.y*12,C=r?q*(1-(1+r)**-n)/r:q*n;return{r:[['Préstamo máximo',money(C)],['Cuota máxima recomendada',money(q)],['Vivienda orientativa (financiando el 80 %)',money(C/0.8)]]}},
+  h:'Los bancos suelen pedir que todas tus deudas no pasen del 30–40 % de tus ingresos netos. Con esa cuota se calcula el préstamo que puedes devolver.'},
+ {id:'comprar-o-alquilar',t:'vivienda',n:'Comprar o alquilar',d:'Compara el coste anual de comprar frente a alquilar.',
+  f:[['p','Precio de la vivienda',250000,'m'],['al','Alquiler mensual',1000,'m'],['g','Gastos de compra',10,'%'],['i','Interés hipoteca',3,'%'],['o','Gastos anuales del dueño (IBI, comunidad, seguro)',1500,'m'],['r','Rentabilidad alternativa de tu entrada',4,'%']],
+  c:v=>{const ent=v.p*0.2+v.p*v.g/100,ia=v.p*0.8*v.i/100,co=ia+v.o+ent*v.r/100,al=v.al*12;return{r:[[co<al?'Comprar sale más barato cada año en':'Alquilar sale más barato cada año en',money(Math.abs(al-co))],['Coste anual de alquilar',money(al)],['Coste anual “no recuperable” de comprar',money(co)],['Años de alquiler que cuesta la vivienda',num(v.p/al,1)]]}},
+  h:'Se compara lo que no recuperas: el alquiler frente a los intereses de la hipoteca (financiando el 80 %), los gastos del dueño y lo que dejarías de ganar con la entrada. No tiene en cuenta la revalorización.'},
+ {id:'cuota-prestamo',t:'prestamos',n:'Cuota de préstamo',d:'Cuota mensual y coste total de un préstamo personal o de coche.',
+  f:[['c','Importe',15000,'m'],['i','Interés anual (TIN)',7,'%'],['n','Plazo',60,'meses']],
+  c:v=>{const q=cuota(v.c,v.i,v.n);return{r:[['Cuota mensual',money(q)],['Intereses totales',money(q*v.n-v.c)],['Total a devolver',money(q*v.n)]]}},
+  h:'Cuota fija con el sistema francés. Las comisiones de apertura o seguros vinculados encarecen el préstamo y no están incluidos.'},
+ {id:'endeudamiento',t:'prestamos',n:'Capacidad de endeudamiento',d:'Qué parte de tus ingresos se va en deudas.',
+  f:[['in','Ingresos netos al mes',2500,'m'],['de','Cuotas de deudas al mes',700,'m']],
+  c:v=>{const r=v.de/v.in*100;return{r:[['Ratio de endeudamiento',pct(r)],['Valoración',r<=30?'Saludable':r<=40?'Al límite':'Demasiado alto'],['Margen hasta el 35 %',money(v.in*.35-v.de)]]}},
+  h:'Ratio = cuotas de deudas / ingresos netos. Por debajo del 30–35 % se considera sano.'},
+ {id:'tarjeta-credito',t:'prestamos',n:'Intereses de tarjeta de crédito',d:'Cuánto tardas en pagar una deuda de tarjeta y cuánto te cuesta.',
+  f:[['d','Deuda',3000,'m'],['i','Interés anual',22,'%'],['p','Pago mensual',150,'m']],
+  c:v=>{const r=v.i/1200;if(v.p<=v.d*r)return{r:[['Meses para pagarla','Nunca'],['Atención','Tu pago no cubre ni los intereses: la deuda crece cada mes.']]};let b=v.d,m=0,t=0;while(b>0&&m<1200){const x=b*r;t+=x;b=b+x-v.p;m++}return{r:[['Meses para pagarla',num(m,0)],['Intereses pagados',money(t)],['Total pagado',money(v.d+t)]]}},
+  h:'Cada mes se suman los intereses del saldo pendiente y se resta tu pago, hasta llegar a cero.'},
+ {id:'interes-mora',t:'prestamos',n:'Interés de demora',d:'Intereses por retraso en un pago.',
+  f:[['c','Importe adeudado',2000,'m'],['i','Interés anual de demora',8,'%'],['d','Días de retraso',45,'días']],
+  c:v=>({r:[['Intereses de demora',money(v.c*v.i/100*v.d/365)],['Total a pagar',money(v.c*(1+v.i/100*v.d/365))]]}),
+  h:'Interés simple: importe × interés anual × días / 365.'},
+ {id:'roi',t:'inversion',n:'ROI',d:'Retorno de una inversión en porcentaje.',
+  f:[['i','Inversión',10000,'m'],['f','Valor final o ingresos obtenidos',13500,'m']],
+  c:v=>({r:[['ROI',pct((v.f-v.i)/v.i*100)],['Beneficio',money(v.f-v.i)]]}),
+  h:'ROI = (valor final − inversión) / inversión × 100.'},
+ {id:'rentabilidad-anualizada',t:'inversion',n:'Rentabilidad anualizada',d:'Qué rentabilidad anual equivale a tu resultado total.',
+  f:[['a','Valor inicial',10000,'m'],['b','Valor final',16000,'m'],['y','Años',5,'años']],
+  c:v=>({r:[['Rentabilidad anual (TAE)',pct(((v.b/v.a)**(1/v.y)-1)*100)],['Rentabilidad total',pct((v.b/v.a-1)*100)]]}),
+  h:'Tasa anual compuesta = (final / inicial)^(1/años) − 1.'},
+ {id:'regla-del-72',t:'inversion',n:'Regla del 72',d:'Cuántos años tarda en duplicarse tu dinero.',
+  f:[['i','Rentabilidad anual',7,'%']],
+  c:v=>({r:[['Años para duplicar (cálculo exacto)',num(Math.log(2)/Math.log(1+v.i/100),1)],['Según la regla del 72',num(72/v.i,1)]]}),
+  h:'Atajo mental: 72 / rentabilidad anual. El cálculo exacto es ln 2 / ln(1 + r).'},
+ {id:'presupuesto',t:'ahorro',n:'Presupuesto mensual 50/30/20',d:'Reparte tus ingresos entre necesidades, caprichos y ahorro.',
+  f:[['in','Ingresos netos al mes',2000,'m'],['ne','Gastos necesarios (casa, comida, facturas)',1100,'m'],['ca','Caprichos y ocio',450,'m']],
+  c:v=>{const s=v.in-v.ne-v.ca;return{r:[['Te queda para ahorrar',money(s)],['Tasa de ahorro',pct(s/v.in*100)],['Necesidades: recomendado 50 %',money(v.in*.5)+' · tú '+pct(v.ne/v.in*100)],['Caprichos: recomendado 30 %',money(v.in*.3)+' · tú '+pct(v.ca/v.in*100)],['Ahorro: recomendado 20 %',money(v.in*.2)]]}},
+  h:'La regla 50/30/20 dedica la mitad a lo imprescindible, un 30 % a lo demás y un 20 % al ahorro o a pagar deudas.'},
+ {id:'reto-52-semanas',t:'ahorro',n:'Reto de las 52 semanas',d:'Ahorra un poco más cada semana durante un año.',
+  f:[['b','Ahorro de la semana 1',1,'m'],['s','Semana en la que vas',20,'']],
+  c:v=>{const s=Math.min(Math.max(Math.round(v.s),0),52);return{r:[['Total al acabar el año',money(1378*v.b)],['Llevas ahorrado',money(v.b*s*(s+1)/2)],['Esta semana toca',money(v.b*s)]]}},
+  h:'La semana N apartas N veces la cantidad inicial. Con 1 al principio, al final del año suman 1.378.'},
+ {id:'fondo-emergencia',t:'ahorro',n:'Fondo de emergencia',d:'El colchón que necesitas y cuánto tardarás en tenerlo.',
+  f:[['g','Gastos imprescindibles al mes',1300,'m'],['m','Meses de colchón',6,'meses'],['t','Ya tienes ahorrado',2000,'m'],['a','Puedes apartar al mes',250,'m']],
+  c:v=>{const o=v.g*v.m,f=Math.max(o-v.t,0);return{r:[['Objetivo',money(o)],['Te falta',money(f)],['Meses para conseguirlo',v.a>0?num(Math.ceil(f/v.a),0):'—']]}},
+  h:'Se recomiendan de 3 a 6 meses de gastos imprescindibles, o más si tus ingresos son irregulares.'},
+ {id:'consumo-luz',t:'ahorro',n:'Consumo eléctrico',d:'Lo que gasta un aparato en la factura de la luz.',
+  f:[['w','Potencia del aparato',2000,'W'],['h','Horas de uso al día',1.5,'h'],['p','Precio de la luz',0.15,'/kWh']],
+  c:v=>{const k=v.w/1000*v.h*30;return{r:[['Coste al mes',money(k*v.p)],['Consumo al mes',num(k,1)+' kWh'],['Coste al año',money(k*v.p*365/30)]]}},
+  h:'kWh = potencia en W / 1000 × horas. Se multiplica por el precio del kWh de tu factura.'},
+ {id:'tarifa-freelance',t:'trabajo',n:'Tarifa de autónomo',d:'Lo que debes cobrar por hora para ganar lo que quieres.',
+  f:[['s','Lo que quieres ganar al año (neto)',30000,'m'],['g','Gastos e impuestos al año',12000,'m'],['d','Días facturables al año',200,'días'],['h','Horas facturables al día',6,'h']],
+  c:v=>{const t=v.s+v.g,h=v.d*v.h;return{r:[['Tarifa por hora',money(t/h)],['Tarifa por día',money(t/v.d)],['Facturación anual necesaria',money(t)]]}},
+  h:'Cuenta solo las horas que puedes facturar: vacaciones, ventas y administración no se cobran.'},
+ {id:'aumento-sueldo',t:'trabajo',n:'Subida de sueldo',d:'Cuánto ganas con un aumento en porcentaje.',
+  f:[['s','Sueldo anual actual',28000,'m'],['p','Aumento',5,'%'],['n','Pagas al año',14,'']],
+  c:v=>{const x=v.s*(1+v.p/100);return{r:[['Nuevo sueldo anual',money(x)],['Ganas más al año',money(x-v.s)],['Nueva paga',money(x/v.n)],['Diferencia por paga',money((x-v.s)/v.n)]]}},
+  h:'Sueldo nuevo = actual × (1 + aumento/100). Las cifras son brutas.'},
+ {id:'sueldo-por-hora',t:'trabajo',n:'Sueldo por hora',d:'Lo que de verdad cobras por cada hora trabajada.',
+  f:[['s','Sueldo anual',26000,'m'],['h','Horas a la semana',40,'h'],['v','Semanas de vacaciones',4.5,'sem.']],
+  c:v=>{const h=v.h*(52-v.v);return{r:[['Por hora',money(v.s/h)],['Horas trabajadas al año',num(h,0)],['Por día (jornada de 8 h)',money(v.s/h*8)]]}},
+  h:'Sueldo anual / (horas semanales × semanas trabajadas).'},
+ {id:'punto-equilibrio',t:'negocio',n:'Punto de equilibrio',d:'Cuánto tienes que vender para no perder dinero.',
+  f:[['f','Costes fijos al mes',4000,'m'],['p','Precio de venta por unidad',25,'m'],['c','Coste variable por unidad',10,'m']],
+  c:v=>{const u=v.f/(v.p-v.c);return{r:[['Unidades al mes',v.p>v.c?num(Math.ceil(u),0):'Imposible: el precio no cubre el coste'],['Facturación necesaria',v.p>v.c?money(Math.ceil(u)*v.p):'—'],['Margen por unidad',money(v.p-v.c)]]}},
+  h:'Unidades = costes fijos / (precio − coste variable).'},
+ {id:'margen',t:'negocio',n:'Margen y precio de venta',d:'Margen sobre venta y sobre coste, o el precio para un margen dado.',
+  f:[['c','Coste',40,'m'],['p','Precio de venta',60,'m'],['m','Margen deseado sobre venta',35,'%']],
+  c:v=>({r:[['Margen sobre venta',pct((v.p-v.c)/v.p*100)],['Margen sobre coste (markup)',pct((v.p-v.c)/v.c*100)],['Beneficio por unidad',money(v.p-v.c)],['Precio para el margen deseado',money(v.c/(1-v.m/100))]]}),
+  h:'Margen = (precio − coste) / precio. Markup = (precio − coste) / coste. No son lo mismo.'},
+ {id:'van-tir',t:'negocio',n:'VAN y TIR',d:'Si un proyecto merece la pena con flujos anuales iguales.',
+  f:[['i','Inversión inicial',50000,'m'],['f','Flujo de caja anual',14000,'m'],['n','Años',5,'años'],['k','Tasa de descuento',8,'%']],
+  c:v=>{const N=Math.min(Math.max(Math.round(v.n),1),100),van=r=>{let s=-v.i;for(let t=1;t<=N;t++)s+=v.f/(1+r)**t;return s};let lo=-.99,hi=10,ok=van(lo)*van(hi)<0;for(let k=0;k<200&&ok;k++){const m=(lo+hi)/2;van(m)>0?lo=m:hi=m}const V=van(v.k/100);
+   return{r:[['VAN',money(V)],['TIR',ok?pct(lo*100):'—'],['Valoración',V>=0?'Rentable a esa tasa':'No rentable a esa tasa']]}},
+  h:'VAN = −inversión + Σ flujo / (1 + k)^t. La TIR es la tasa que hace el VAN igual a cero.'},
+ {id:'conversor-divisas',t:'divisas',n:'Conversor de divisas',d:'Convierte entre monedas con el tipo que tú indiques.',
+  f:[['a','Importe',100,''],['de','De',['USD','EUR','MXN','ARS','COP','CLP','PEN','BOB','UYU','GBP','BRL'],'s'],['a2','A',['EUR','USD','MXN','ARS','COP','CLP','PEN','BOB','UYU','GBP','BRL'],'s']],
+  c:v=>{const R={USD:1,EUR:.86,MXN:18.3,ARS:1450,COP:3800,CLP:930,PEN:3.4,BOB:6.9,UYU:39.8,GBP:.75,BRL:5.35},x=v.a/R[v.de]*R[v.a2];return{r:[['Resultado',num(x,2)+' '+v.a2],['1 '+v.de+' =',num(R[v.a2]/R[v.de],4)+' '+v.a2]],n:'Tipos aproximados de ejemplo, no en tiempo real. Consulta el tipo de tu banco antes de cambiar dinero.'}},
+  h:'Importe / tipo de la moneda de origen × tipo de la de destino, ambos frente al dólar.'},
+ {id:'coste-combustible',t:'vehiculos',n:'Coste de un viaje en coche',d:'Combustible de un trayecto y cuánto toca por persona.',
+  f:[['k','Kilómetros',450,'km'],['c','Consumo',6.5,'L/100'],['p','Precio del litro',1.6,'/L'],['n','Personas',3,'']],
+  c:v=>{const t=v.k*v.c/100*v.p;return{r:[['Coste del viaje',money(t)],['Por persona',money(t/v.n)],['Litros',num(v.k*v.c/100,1)]]}},
+  h:'Litros = km × consumo / 100. Coste = litros × precio.'},
+ {id:'electrico-o-gasolina',t:'vehiculos',n:'Coche eléctrico o gasolina',d:'Cuánto ahorras al año en energía con un eléctrico.',
+  f:[['k','Kilómetros al año',15000,'km'],['c','Consumo gasolina',6.5,'L/100'],['p','Precio gasolina',1.6,'/L'],['e','Consumo eléctrico',16,'kWh/100'],['q','Precio del kWh',0.15,'/kWh']],
+  c:v=>{const g=v.k*v.c/100*v.p,e=v.k*v.e/100*v.q;return{r:[['Ahorro al año con el eléctrico',money(g-e)],['Gasolina al año',money(g)],['Electricidad al año',money(e)],['Coste por 100 km',money(v.c*v.p)+' frente a '+money(v.e*v.q)]]}},
+  h:'Solo compara la energía. El precio del coche, el seguro y el mantenimiento cambian el resultado.'},
+ {id:'ganancia-cripto',t:'cripto',n:'Ganancia en cripto',d:'Beneficio o pérdida de una compra de criptomonedas.',
+  f:[['i','Dinero invertido',1000,'m'],['c','Precio de compra',60000,'m'],['v','Precio actual o de venta',72000,'m'],['co','Comisiones',0.5,'%']],
+  c:v=>{const u=v.i*(1-v.co/100)/v.c,f=u*v.v*(1-v.co/100);return{r:[['Valor ahora',money(f)],['Ganancia o pérdida',money(f-v.i)],['Rentabilidad',pct((f/v.i-1)*100)],['Unidades compradas',num(u,8)]]}},
+  h:'Unidades = (inversión − comisión) / precio de compra. Valor = unidades × precio de venta − comisión.'},
+ {id:'precio-medio',t:'cripto',n:'Precio medio de compra',d:'Tu precio medio tras comprar en dos momentos.',
+  f:[['a','Primera compra (importe)',500,'m'],['pa','a un precio de',65000,'m'],['b','Segunda compra (importe)',500,'m'],['pb','a un precio de',50000,'m']],
+  c:v=>{const u=v.a/v.pa+v.b/v.pb;return{r:[['Precio medio',money((v.a+v.b)/u)],['Unidades totales',num(u,8)]]}},
+  h:'Precio medio = total invertido / unidades compradas.'},
+ {id:'independencia-financiera',t:'jubilacion',n:'Independencia financiera',d:'El patrimonio que necesitas para vivir de tus inversiones y cuándo llegarás.',
+  f:[['g','Gastos al año',24000,'m'],['t','Tasa de retirada',4,'%'],['a','Ahorro actual',30000,'m'],['ap','Ahorro al año',12000,'m'],['r','Rentabilidad anual',5,'%']],
+  c:v=>{const o=v.g/(v.t/100);let b=v.a,y=0;while(b<o&&y<100){b=b*(1+v.r/100)+v.ap;y++}return{r:[['Patrimonio necesario',money(o)],['Años hasta conseguirlo',y<100?num(y,0):'Más de 100'],['Te falta',money(Math.max(o-v.a,0))]]}},
+  h:'Patrimonio = gastos anuales / tasa de retirada (la regla del 4 % equivale a 25 veces tus gastos).'},
+ {id:'ahorro-jubilacion',t:'jubilacion',n:'Ahorro para la jubilación',d:'Lo que acumulas hasta jubilarte y la renta que te daría.',
+  f:[['e','Edad actual',35,'años'],['j','Edad de jubilación',67,'años'],['ap','Aportación mensual',300,'m'],['r','Rentabilidad anual',5,'%']],
+  c:v=>{const n=Math.max(Math.round(v.j-v.e),0)*12,r=v.r/1200,b=r?v.ap*(((1+r)**n-1)/r):v.ap*n;return{r:[['Capital al jubilarte',money(b)],['Aportado',money(v.ap*n)],['Renta mensual orientativa (4 %)',money(b*.04/12)]]}},
+  h:'Aportaciones mensuales con interés compuesto. La renta usa una retirada del 4 % anual.'},
+ {id:'reparto-gastos',t:'familia',n:'Reparto de gastos en pareja',d:'Cuánto pone cada uno de forma proporcional a sus ingresos.',
+  f:[['a','Ingresos persona A',2200,'m'],['b','Ingresos persona B',1500,'m'],['g','Gastos comunes al mes',1800,'m']],
+  c:v=>{const s=v.a+v.b;return{r:[['Aporta A',money(v.g*v.a/s)+' ('+pct(v.a/s*100)+')'],['Aporta B',money(v.g*v.b/s)+' ('+pct(v.b/s*100)+')'],['A partes iguales serían',money(v.g/2)+' cada uno']]}},
+  h:'Cada persona paga el mismo porcentaje de su sueldo: gasto × ingresos propios / ingresos totales.'}
+];
+let C=BASE.slice();
+const TOP=['interes-compuesto','porcentajes','cuota-hipoteca','iva','cuota-prestamo','dias-entre-fechas','tarifa-freelance','hipoteca-maxima'];
+const byId=id=>C.find(c=>c.id===id);
+const tName=t=>TEMAS.find(x=>x[0]===t)[1];
+
+function unit(u){return u==='m'?sym():u==='/kWh'||u==='/L'?sym()+u:u==='%'?'%':u}
+function form(c,box,hero){
+  const saved=store.get('cuadra-'+c.id,{});
+  box.innerHTML=`<div class="calc"><div class="top"><h3>${esc(c.n)}</h3>${hero?`<a href="#c-${c.id}">Abrir a pantalla completa</a>`:''}</div>
+  <div class="cg"><div class="fs">${c.f.map(([i,l,d,u])=>{const id=(hero?'h-':'v-')+c.id+'-'+i,val=saved[i]??(u==='s'?d[0]:d);
+   if(u==='s')return`<div class="f"><label for="${id}">${esc(l)}</label><select id="${id}" data-k="${i}">${d.map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('')}</select></div>`;
+   if(u==='d')return`<div class="f"><label for="${id}">${esc(l)}</label><input id="${id}" data-k="${i}" type="date" value="${esc(val)}"></div>`;
+   return`<div class="f"><label for="${id}">${esc(l)}</label><div><input id="${id}" data-k="${i}" type="number" inputmode="decimal" step="any" value="${esc(val)}"><span>${esc(unit(u))}</span></div></div>`}).join('')}
+   ${hero?'':`<div class="btns"><button class="btn" data-a="reset">Restablecer valores</button><button class="btn" data-a="copy">Copiar resultado</button></div>`}</div>
+  <div class="res"></div></div><div class="chart"></div></div>`;
+  const run=()=>{const v={},raw={};box.querySelectorAll('[data-k]').forEach(e=>{raw[e.dataset.k]=e.value;v[e.dataset.k]=e.type==='number'?parseFloat(e.value)||0:e.value});
+   store.set('cuadra-'+c.id,raw);let o;try{o=c.c(v)}catch(e){o={r:[['Revisa los datos','—']]}}
+   box.querySelector('.res').innerHTML=o.r.map(([l,x],k)=>`<div class="r${k?'':' main'}"><span>${esc(l)}</span><b>${esc(x)}</b></div>`).join('')+(o.n?`<p class="note">${esc(o.n)}</p>`:'');
+   const ch=box.querySelector('.chart');if(o.bars&&o.bars.length){const mx=Math.max(...o.bars.map(b=>b[0]+b[1]))||1;
+    ch.innerHTML=`<div class="bars" role="img" aria-label="Crecimiento año a año">${o.bars.map(b=>`<div title=""><i style="height:${b[0]/mx*100}%"></i><i style="height:${Math.max(b[1],0)/mx*100}%"></i></div>`).join('')}</div><div class="lg"><span><i></i>${o.lg[0]}</span><span><i class="a"></i>${o.lg[1]}</span><span>Año 1 a ${o.bars.length}</span></div>`}else ch.innerHTML='';
+   box._txt=c.n+'\n'+o.r.map(([l,x])=>l+': '+x).join('\n')};
+  box.oninput=run;
+  box.onclick=e=>{const a=e.target.dataset.a;if(a==='reset'){store.set('cuadra-'+c.id,{});form(c,box,hero)}
+   if(a==='copy'){navigator.clipboard?.writeText(box._txt).then(()=>{e.target.textContent='Copiado'},()=>{e.target.textContent='No se pudo copiar'});setTimeout(()=>e.target.textContent='Copiar resultado',1600)}};
+  run();
+}
+
+function card(c,tag){tag=tag||(c.gen?'Nueva · '+tName(c.t):'');return`<a class="card" href="#c-${c.id}"><span class="tag${tag?' c':''}">${esc(tag||tName(c.t))}</span><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p></a>`}
+function renderLists(){
+  $('#stats').innerHTML=`<div><b>${C.length}</b><span>calculadoras</span></div><div><b>${TEMAS.length}</b><span>temas</span></div><div><b>${PAISES.length}</b><span>países y monedas</span></div>`;
+  $('#top').innerHTML=TOP.map(id=>card(byId(id))).join('');
+  {const li=c=>`<li><a href="#c-${c.id}">${esc(c.n)}</a></li>`;$('#temas').innerHTML=TEMAS.map(([t,n,d])=>[t,n,d,C.filter(c=>c.t===t).sort((a,b)=>a.n.localeCompare(b.n,'es'))]).filter(x=>x[3].length).sort((a,b)=>b[3].length-a[3].length).map(([t,n,d,l])=>`<div class="tema" id="tema-${t}"><h3>${esc(n)}<small>${l.length}</small></h3><p>${esc(d)}</p><ul>${l.slice(0,6).map(li).join('')}</ul>${l.length>6?`<details><summary><span class="ab">Ver ${l.length-6} más ↓</span><span class="ce">Ver menos ↑</span></summary><ul>${l.slice(6).map(li).join('')}</ul></details>`:''}</div>`).join('')}
+  $('#fTemas').innerHTML=TEMAS.slice(0,7).map(([t,n])=>`<li><a href="#tema-${t}">${esc(n)}</a></li>`).join('');
+  $('#paises').innerHTML=PAISES.map(p=>`<button data-p="${p[0]}" aria-pressed="${p===P}">${esc(p[1])}<small>${p[2]}</small></button>`).join('');
+  $('#pais').innerHTML=PAISES.map(p=>`<option value="${p[0]}"${p===P?' selected':''}>${esc(p[1])} · ${p[2]}</option>`).join('');
+  const g=C.filter(c=>c.gen).sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,8);
+  $('#recientes').hidden=!g.length;$('#nuevas').innerHTML=g.map(c=>card(c)).join('');
+}
+function renderHome(){
+  renderLists();
+  form(byId('interes-compuesto'),$('#heroCalc'),true);
+}
+function setPais(k){P=PAISES.find(p=>p[0]===k)||P;store.set('cuadra-pais',P[0]);renderHome();route()}
+$('#pais').onchange=e=>setPais(e.target.value);
+$('#paises').onclick=e=>{const b=e.target.closest('button');if(b)setPais(b.dataset.p)};
+
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+$('#q').oninput=e=>{const q=norm(e.target.value.trim());const s=$('#sug');if(!q){s.hidden=true;return}
+  const r=C.filter(c=>norm(c.n+' '+c.d+' '+tName(c.t)).includes(q)).slice(0,6);
+  s.innerHTML=r.length?r.map(c=>`<a href="#c-${c.id}">${esc(c.n)}<small>${esc(tName(c.t))}</small></a>`).join(''):'<a href="#por-tema">Sin resultados. Ver todos los temas<small>Prueba con otra palabra</small></a>';s.hidden=false};
+$('#q').onkeydown=e=>{if(e.key==='Enter'){const a=$('#sug a');if(a)location.hash=a.getAttribute('href')}if(e.key==='Escape')$('#sug').hidden=true};
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('#sug').hidden=true});
+
+let missing=false;
+function setMeta(t){let m=document.querySelector('meta[name=description]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content=t}
+function setLd(c,ttl){let s=document.getElementById('ld');if(!s){s=document.createElement('script');s.type='application/ld+json';s.id='ld';document.head.appendChild(s)}
+  const g=[{'@type':'WebApplication',name:ttl,applicationCategory:'FinanceApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0'},description:(c.seo&&c.seo.desc)||c.d}];
+  if(c.seo&&c.seo.faq&&c.seo.faq.length)g.push({'@type':'FAQPage',mainEntity:c.seo.faq.map(x=>({'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}))});
+  s.textContent=JSON.stringify({'@context':'https://schema.org','@graph':g}).replace(/</g,'\u003c')}
+function route(){
+  const h=location.hash.slice(1);const m=h.match(/^c-(.+?)(?:--([a-z]{2}))?$/);const c=m&&byId(m[1]);const pv=m&&m[2]&&PAISES.find(x=>x[0]===m[2]);if(pv&&pv!==P){P=pv;store.set('cuadra-pais',P[0]);renderLists()}
+  missing=h.startsWith('c-')&&!c;
+  $('#sug').hidden=true;$('#panel').hidden=h!=='panel';document.body.classList.toggle('priv',h==='panel');
+  if(h==='panel'){$('#home').hidden=true;$('#view').hidden=true;document.title='Fábrica · Cuadra';window.scrollTo(0,0);showPanel();return}
+  stopAuto();
+  if(c){$('#home').hidden=true;$('#view').hidden=false;
+   const rel=C.filter(x=>x.t===c.t&&x!==c);
+   const s=c.seo||{},en=pv?' en '+P[1]:'',ttl=(s.title||c.n)+en;
+   $('#viewIn').innerHTML=`<p class="crumb"><a href="#inicio">Inicio</a> · <a href="#tema-${c.t}">${esc(tName(c.t))}</a>${pv?' · '+esc(P[1]):''}</p><h1>${esc(ttl)}</h1><p class="mut" style="font-size:18px;margin:12px 0 24px;max-width:46em">${esc(s.intro||c.d)} Importes en ${esc(P[2])} (${esc(P[1])}). <a href="#por-pais">Cambiar país</a></p><div id="vc"></div>
+   <div class="ad" aria-label="Publicidad">Publicidad</div>
+   <div class="how"><h2 style="font-size:24px">Cómo se calcula</h2><p>${esc(c.h)}</p>${s.pasos&&s.pasos.length?`<ol>${s.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</div>
+   ${s.ejemplo?`<div class="how"><h2 style="font-size:24px">Ejemplo</h2><p>${esc(s.ejemplo)}</p></div>`:''}
+   ${s.faq&&s.faq.length?`<div class="how"><h2 style="font-size:24px">Preguntas frecuentes</h2>${s.faq.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}</div>`:''}
+   <p class="mut" style="margin-top:22px">También disponible para: ${PAISES.filter(x=>x!==P).slice(0,19).map(x=>`<a href="#c-${c.id}--${x[0]}">${esc(x[1])}</a>`).join(', ')}.</p>
+   ${rel.length?`<h2 style="margin:40px 0 18px;font-size:26px">Más de ${esc(tName(c.t).toLowerCase())}</h2><div class="grid">${rel.map(x=>card(x)).join('')}</div>`:''}`;
+   form(c,$('#vc'),false);countVisit(c.id);document.title=ttl+' · Cuadra';setMeta(s.desc||c.d);setLd(c,ttl);window.scrollTo(0,0);return}
+  $('#home').hidden=false;$('#view').hidden=true;document.title='Cuadra calculadoras';
+  const el=h&&document.getElementById(h);if(el)el.scrollIntoView();
+}
+
+/* ---------- evaluador seguro de fórmulas ---------- */
+const FN={min:Math.min,max:Math.max,abs:Math.abs,round:Math.round,floor:Math.floor,ceil:Math.ceil,sqrt:Math.sqrt,ln:Math.log,log10:Math.log10,exp:Math.exp,pow:Math.pow};
+function compile(src,vars){
+  const t=[];const re=/\s*(\d+\.?\d*(?:e[+-]?\d+)?|\.\d+|[a-z_][a-z0-9_]*|<=|>=|==|!=|&&|\|\||[-+*/^()?:,<>])/giy;let m,pos=0;src=String(src);
+  while(pos<src.length){re.lastIndex=pos;m=re.exec(src);if(!m){if(/^\s*$/.test(src.slice(pos)))break;throw Error('Símbolo no permitido en «'+src+'»')}t.push(m[1]);pos=re.lastIndex}
+  let i=0;const pk=()=>t[i],nx=()=>t[i++],ex=s=>{if(t[i]!==s)throw Error('Falta «'+s+'» en «'+src+'»');i++};
+  const tern=()=>{const c=or();if(pk()==='?'){nx();const a=tern();ex(':');const b=tern();return v=>c(v)?a(v):b(v)}return c};
+  const bin=(next,ops)=>()=>{let l=next();while(ops[pk()]){const f=ops[nx()],r=next(),L=l;l=v=>f(L(v),r(v))}return l};
+  const pw=()=>{const b=un();if(pk()==='^'){nx();const e=pw();return v=>b(v)**e(v)}return b};
+  const un=()=>{if(pk()==='-'){nx();const a=un();return v=>-a(v)}if(pk()==='+'){nx();return un()}return at()};
+  const at=()=>{const k=nx();if(k===undefined)throw Error('Fórmula incompleta: «'+src+'»');
+   if(k==='('){const e=tern();ex(')');return e}
+   if(/^[\d.]/.test(k)){const n=parseFloat(k);return()=>n}
+   if(FN[k]){ex('(');const a=[];if(pk()!==')'){a.push(tern());while(pk()===','){nx();a.push(tern())}}ex(')');return v=>FN[k](...a.map(f=>f(v)))}
+   if(k==='pi')return()=>Math.PI;
+   if(vars.includes(k))return v=>v[k];
+   throw Error('Variable desconocida «'+k+'»')};
+  const mul=bin(pw,{'*':(a,b)=>a*b,'/':(a,b)=>a/b}),add=bin(mul,{'+':(a,b)=>a+b,'-':(a,b)=>a-b}),
+   cmp=bin(add,{'<':(a,b)=>+(a<b),'>':(a,b)=>+(a>b),'<=':(a,b)=>+(a<=b),'>=':(a,b)=>+(a>=b),'==':(a,b)=>+(a===b),'!=':(a,b)=>+(a!==b)}),
+   and=bin(cmp,{'&&':(a,b)=>+(a&&b)}),or=bin(and,{'||':(a,b)=>+(a||b)});
+  const f=tern();if(i<t.length)throw Error('Sobra «'+t[i]+'» en «'+src+'»');return f;
+}
+const UNITS=['m','%','años','meses','días','h','km','kg','L','kWh','unid.',''];
+function cleanSeo(s){if(!s||typeof s!=='object')return null;const S=(x,n)=>String(x||'').slice(0,n);
+  return{title:S(s.title,70),desc:S(s.desc,170),intro:S(s.intro,900),ejemplo:S(s.ejemplo,700),pasos:(Array.isArray(s.pasos)?s.pasos:[]).slice(0,6).map(x=>S(x,240)),faq:(Array.isArray(s.faq)?s.faq:[]).slice(0,6).map(x=>({q:S(x&&x.q,160),a:S(x&&x.a,600)})).filter(x=>x.q&&x.a),kw:S(s.kw,80)}}
+function build(d){
+  if(!d||typeof d!=='object')throw Error('Respuesta vacía');
+  const id=String(d.id||'').toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+  if(!id)throw Error('Sin identificador');
+  if(!TEMAS.some(x=>x[0]===d.t))throw Error('Tema no válido');
+  const f=(d.f||[]).map(x=>[String(x.i||'').toLowerCase(),String(x.l||'').slice(0,80),Number(x.v),UNITS.includes(x.u)?x.u:'']);
+  if(f.length<1||f.length>8)throw Error('Debe tener de 1 a 8 datos');
+  f.forEach(x=>{if(!/^[a-z][a-z0-9_]{0,19}$/.test(x[0])||FN[x[0]]||x[0]==='pi')throw Error('Nombre de dato no válido: '+x[0]);if(!isFinite(x[2]))throw Error('Valor por defecto no numérico')});
+  const vars=f.map(x=>x[0]);
+  const r=(d.r||[]).map(x=>({l:String(x.l||'').slice(0,90),e:String(x.e||''),f:['m','p','n','n0'].includes(x.f)?x.f:'n'}));
+  if(r.length<1||r.length>6)throw Error('Debe tener de 1 a 6 resultados');
+  const fx=r.map(x=>compile(x.e,vars));
+  const fmt=(k,x)=>k==='m'?money(x):k==='p'?pct(x):k==='n0'?num(x,0):num(x,2);
+  return{id,t:d.t,n:String(d.n||id).slice(0,70),d:String(d.d||'').slice(0,160),h:String(d.h||'').slice(0,400),f,gen:true,created:d.created||0,seo:cleanSeo(d.seo),src:{id,t:d.t,n:d.n,d:d.d,h:d.h,f:d.f,r:d.r,seo:cleanSeo(d.seo)},
+   c:v=>({r:r.map((x,k)=>[x.l,fmt(x.f,fx[k](v))])}),raw:v=>fx.map(g=>g(v))};
+}
+function test(c){
+  const out=[];const base=Object.fromEntries(c.f.map(x=>[x[0],x[2]]));
+  const sets=[base,Object.fromEntries(c.f.map(x=>[x[0],x[2]*1.37||1])),Object.fromEntries(c.f.map(x=>[x[0],Math.round(x[2]*0.6*100)/100||2]))];
+  sets.forEach((s,k)=>{const r=c.raw(s);const bad=r.findIndex(x=>!isFinite(x));out.push(bad<0?'Prueba '+(k+1)+' correcta':'Prueba '+(k+1)+': «'+c.src.r[bad].l+'» no da un número')});
+  return{ok:out.every(x=>x.includes('correcta')),out};
+}
+
+/* ---------- datos ---------- */
+let stats={},priv={},ownerChecked=false,db=null,me=null,owner=false,sample=null,drafts=[];
+let PUB=[];
+function genFrom(list){PUB=list;C=BASE.concat(list.map(d=>{try{return build(d)}catch(e){return null}}).filter(c=>c&&!BASE.some(b=>b.id===c.id)));renderLists();if(missing)route()}
+(async()=>{
+  try{db=await claude.use('db')}catch(e){}
+  if(!db){ownerChecked=true;vq=[];if(location.hash==='#panel')showPanel();return}
+  {const b=document.getElementById('expW');if(b)b.onclick=async()=>{const txt=JSON.stringify(PUB.filter(d=>d&&d.id&&!BASE.some(x=>x.id===d.id)).sort((a,b)=>a.id<b.id?-1:1));let ok=false;try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:'calcs.json',data:txt});ok=true}}catch(e){}try{await navigator.clipboard.writeText(txt);b.textContent='Descargado y copiado ('+PUB.length+')'}catch(e){b.textContent=ok?'Descargado ('+PUB.length+')':'No se pudo descargar'}setTimeout(()=>b.textContent='Descargar para la web',4000)}}
+  db.collection('calcs').onSnapshot(s=>genFrom(s.docs.map(d=>d.data())),()=>{});
+  try{me=await claude.use('user');owner=(await me?.isOwner())??false}catch(e){}
+  ownerChecked=true;
+  if(!owner){flushVisits();if(location.hash==='#panel')showPanel();return}
+  $('#navPanel').hidden=false;
+  try{sample=await claude.use('sample')}catch(e){}
+  db.collection('drafts').onSnapshot(s=>{drafts=s.docs.map(d=>d.data()).sort((a,b)=>(b.created||0)-(a.created||0));renderLine();renderKP();renderSmap()},()=>{});
+  db.collection('stats').onSnapshot(s=>{stats={};s.docs.forEach(d=>stats[d.id]=d.data());renderKP()},()=>{});
+  db.collection('private').onSnapshot(s=>{s.docs.forEach(d=>{priv[d.id]=d.data()});renderIdeas();renderGsc();renderKP()},()=>{});
+  if(location.hash==='#panel')showPanel();
+})();
+
+/* ---------- panel ---------- */
+const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(d)};
+const weekEnd=()=>{const d=pd(weekKey());d.setDate(d.getDate()+7);return d.getTime()};
+/* visitas */
+let vq=[];
+function countVisit(id){vq.push(id);if(ownerChecked)flushVisits()}
+async function flushVisits(){if(!db||owner){vq=[];return}const q=vq;vq=[];for(const id of q){try{const ref=db.doc('stats/d-'+dayKey(new Date()));const s=await ref.get();const d=s.exists?{...s.data()}:{};d[id]=(d[id]||0)+1;d._t=(d._t||0)+1;await ref.set(d)}catch(e){}}}
+function visitsDay(k){const d=stats['d-'+k];return d?d._t||0:0}
+function lastDays(n){const out=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);out.push(d)}return out}
+const income=v=>v*3/1000+v*0.01*0.10;
+const usd=v=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(v);
+function budget(){const b=priv.budget||{};return b.week===weekKey()?b:{week:weekKey(),made:0,calls:0}}
+async function spend(made,calls){const b=budget();try{await db.doc('private/budget').set({week:b.week,made:(b.made||0)+made,calls:(b.calls||0)+calls})}catch(e){}}
+let per=7,view='visitas',lastUpd=Date.now();
+const nice=m=>{if(m<=4)return 4;const p=10**Math.floor(Math.log10(m)),n=m/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
+const dLab=d=>d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()];
+function bars(el,rows,fmt){const mx=nice(Math.max(...rows.map(r=>r.v),1)),tk=[4,3,2,1,0].map(k=>mx*k/4);
+  el.innerHTML=`<div class="ax">${tk.map(t=>`<span>${esc(fmt(t))}</span>`).join('')}</div><div class="pl">${tk.map(()=>'<i></i>').join('')}<div class="bs">${rows.map((r,i)=>`<div class="b" data-i="${i}"><em>${esc(fmt(r.v))}</em><s style="height:${r.v/mx*100}%"></s><span>${esc(r.l)}</span></div>`).join('')}</div></div>`;
+  el._rows=rows}
+function chip(el,a,b,unit){const d=b-a;el.textContent=d>=0?'▲ +'+num(d,0)+' '+unit:'▼ '+num(d,0)+' '+unit;el.className='up'+(d<0?' dn':'')}
+function dayEnd(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime()}
+
+const SRC=[
+ {k:'adsense',n:'Google AdSense',q:'Anuncios automáticos en todas las páginas',id:'ca-pub-7577645154123198',u:'https://adsense.google.com/adsense/u/0/pub-7577645154123198/home',e:{revision:'En revisión',activo:'Activo',rechazado:'Rechazado'},d:'revision'},
+ {k:'amazon',n:'Amazon Afiliados',q:'Recuadro «Te puede interesar» en las páginas de España',id:'cuadra26-21',u:'https://afiliados.amazon.es/home/reports',e:{activo:'Activo',revision:'En revisión',cerrado:'Cerrado'},d:'activo',v:true},
+ {k:'awin',n:'Awin',q:'Bancos, préstamos y seguros (cuando te aprueben)',id:'Cuadra · 3186156',u:'https://ui.awin.com/',e:{pendiente:'Pendiente de aprobación',activo:'Activo',rechazado:'Rechazado'},d:'pendiente'},
+ {k:'gsc',n:'Search Console',q:'Visitas reales desde Google (no da dinero, trae las visitas)',id:'calculadorascuadra.com',u:'https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Acalculadorascuadra.com',e:{activo:'Verificado'},d:'activo'}];
+const monK=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+function ingD(){return priv.ingresos||{est:{},meses:{},ventas:0}}
+async function saveIng(x){const v={...ingD(),...x,at:Date.now()};priv.ingresos=v;try{await db.doc('private/ingresos').set(v)}catch(e){log('No se pudo guardar ingresos: '+(e.message||e))}}
+function renderSrc(){const el=$('#srcs');if(!el)return;const I=ingD(),est=I.est||{};
+ el.innerHTML=SRC.map(x=>{const st=est[x.k]||x.d,ok=st==='activo'||st==='Verificado';
+  return`<div class="src"><h4>${x.n}<span class="pc ${ok?'':(st==='rechazado'||st==='cerrado'?'r':'a')}">${esc(x.e[st]||st)}</span></h4><p>${esc(x.q)}</p><p>ID: <code>${esc(x.id)}</code></p>${x.v?`<p>Ventas para que Amazon revise la cuenta: <b>${I.ventas||0} de 3</b> (en 180 días)</p><div class="bar"><i style="width:${Math.min(100,(I.ventas||0)/3*100)}%"></i></div>`:''}<div class="row3"><a class="go" href="${x.u}" target="_blank" rel="noopener">Abrir ↗</a>${Object.keys(x.e).length>1?`<select data-src="${x.k}" aria-label="Estado">${Object.entries(x.e).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select>`:''}${x.v?`<select data-ventas aria-label="Ventas"><option value="">Ventas…</option>${[0,1,2,3].map(n=>`<option value="${n}">${n}${n===3?' o más':''}</option>`).join('')}</select>`:''}</div></div>`}).join('');
+ const m=(I.meses||{})[monK()]||{};$('#mesN').textContent=new Date().toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+ [['#rAds','adsense'],['#rAmz','amazon'],['#rAwin','awin']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=m[k]??''});
+ const tot=['adsense','amazon','awin'].reduce((a,k)=>a+(+m[k]||0),0);$('#rTot').textContent=usd(tot);
+ const all=Object.entries(I.meses||{}).sort().reverse().slice(0,4).map(([k,v])=>k.slice(5)+'/'+k.slice(2,4)+': '+usd(['adsense','amazon','awin'].reduce((a,j)=>a+(+v[j]||0),0)));$('#rHist').textContent=all.length?all.join(' · '):'Aún no has apuntado ningún mes';}
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#srcs'))return;
+ if(t.dataset.src){saveIng({est:{...(ingD().est||{}),[t.dataset.src]:t.value}}).then(renderSrc)}
+ if(t.hasAttribute('data-ventas')&&t.value!==''){saveIng({ventas:+t.value}).then(renderSrc)}});
+[['#rAds','adsense'],['#rAmz','amazon'],['#rAwin','awin']].forEach(([s,k])=>{$(s).onchange=()=>{const I=ingD(),M={...(I.meses||{})};M[monK()]={...(M[monK()]||{}),[k]:+$(s).value||0};saveIng({meses:M}).then(renderSrc)}});
+function inc(){const r=+$('#rpm').value||0,c=(+$('#ctr').value||0)/100,p=+$('#cpc').value||0;return v=>({a:v*r/1000,f:v*c*p})}
+function renderKP(){
+  if(!owner)return;lastUpd=Date.now();
+  const pub=drafts.filter(d=>d.status==='publicada'),days=lastDays(per);
+  const calcAt=d=>BASE.length+pub.filter(x=>(x.pubAt||x.created||0)<dayEnd(d)).length;
+  const cR=days.map(d=>{const v=calcAt(d),prev=calcAt(new Date(d.getFullYear(),d.getMonth(),d.getDate()-1));return{l:dLab(d),v,tip:[['Calculadoras',num(v,0)]],note:v-prev?'Ese día se publicaron '+(v-prev):'Ese día no se publicó ninguna'}});
+  const vR=days.map(d=>{const v=visitsDay(dayKey(d));return{l:dLab(d),v,tip:[['Visitas',num(v,0)]]}});
+  const vt=vR.reduce((s,r)=>s+r.v,0);
+  $('#kC').textContent=num(BASE.length+pub.length,0);$('#kCs').textContent='hoy, '+dLab(new Date());
+  $('#kV').textContent=num(vt,0);$('#kVs').textContent='en '+per+' días';
+  chip($('#dC'),cR[0].v,cR[cR.length-1].v,'desde el '+cR[0].l);chip($('#dV'),vR[0].v,vR[vR.length-1].v,'del '+vR[0].l+' a hoy');
+  bars($('#chC'),cR,x=>num(x,0));bars($('#chV'),vR,x=>num(x,0));
+  const I=inc(),iR=vR.map(r=>{const x=I(r.v);return{l:r.l,v:x.a+x.f,tip:[['Anuncios',usd(x.a)],['Afiliados',usd(x.f)]]}}),T=I(vt);
+  $('#iT').textContent=usd(T.a+T.f);$('#iTs').textContent='en '+per+' días · '+usd((T.a+T.f)/per*30)+' al mes a este ritmo';
+  $('#iA').textContent=usd(T.a);$('#iAs').textContent=num(vt,0)+' visitas × '+($('#rpm').value||0)+' € / 1.000';
+  $('#iF').textContent=usd(T.f);$('#iFs').textContent=num(vt*(+$('#ctr').value||0)/100,0)+' clics × '+($('#cpc').value||0)+' €';
+  chip($('#dI'),0,0,'');$('#dI').textContent='Fórmula editable abajo';bars($('#chI'),iR,x=>x<10?usd(x):num(x,0)+' €');renderSrc();
+  const wk=pd(weekKey()).getTime(),madeW=drafts.filter(d=>d.created>=wk&&d.status!=='fallo').length,b=budget(),B=+$('#fBud').value||2016;
+  const bor=drafts.filter(d=>d.status==='borrador').length,ko=drafts.filter(d=>d.status==='fallo').length;
+  const pubT=drafts.filter(d=>d.status==='publicada'),t0=new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime(),hoy=pubT.filter(d=>(d.pubAt||d.created)>=t0).length;
+  const hr={};pubT.forEach(d=>{const k=Math.floor((d.pubAt||d.created)/36e5);hr[k]=(hr[k]||0)+1});const rec=Math.max(0,...Object.values(hr));
+  $('#kp').innerHTML=`<div><p class="ct">Publicadas hoy</p><b class="o">${num(hoy,0)}</b><small>la web crece sola</small></div><div><p class="ct">Calculadoras en la web</p><b>${num(BASE.length+pubT.length,0)} ${hoy?`<span class="up" style="font-size:12px;vertical-align:middle">▲ +${hoy}</span>`:''}</b><small>cada una en ${PAISES.length} países</small></div><div><p class="ct">Récord en una hora</p><b>${num(rec,0)}</b><small>calculadoras publicadas</small></div>`;
+  renderBoard();
+  $('#bellN').hidden=!bor;$('#bellN').textContent=bor;$('#fabDot').classList.toggle('on',!!timer);
+  const tot={};lastDays(28).forEach(d=>{const s=stats['d-'+dayKey(d)];if(s)for(const k in s)if(k!=='_t')tot[k]=(tot[k]||0)+s[k]});
+  const top=Object.entries(tot).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  $('#topVis').innerHTML=top.length?top.map(([k,v])=>`<li>${esc((byId(k)||{n:k}).n)} · <b>${num(v,0)}</b></li>`).join(''):'<li class="mut">Aún no hay visitas registradas.</li>';
+  $('#budSt').textContent=`Esta semana: ${b.made||0} de ${B} calculadoras (${b.calls||0} consultas a Claude). `+(timer&&nextAt?'Siguiente hacia las '+new Date(nextAt).toTimeString().slice(0,5)+'.':'');
+}
+let phase='',cur=null;
+function setPhase(p,c){phase=p;cur=c||null;renderBoard()}
+const hms=t=>{const d=new Date(t);return[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':')};
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?'hace '+s+' s':s<3600?'hace '+Math.round(s/60)+' min':s<86400?'hace '+Math.round(s/3600)+' h':'hace '+Math.round(s/86400)+' d'};
+function renderBoard(){
+  if(!owner||!$('#kan'))return;
+  document.querySelectorAll('#pills span').forEach(s=>s.classList.toggle('on',s.dataset.p===phase));
+  $('#fState').textContent=!sample?'Pausada: Claude no está disponible en esta vista':timer?(busy?'Trabajando…':$('#fRit').value==='i'?'Sin parar, una tras otra':nextAt?'Siguiente a las '+new Date(nextAt).toTimeString().slice(0,5):'En marcha'):'En pausa';
+  const k=(c,x)=>`<div class="kc ${c}"><b>${esc(x.n)}</b><span>${esc(x.p||'Todos los países')}</span><i>${esc(x.s)}</i></div>`;
+  const q=ideas().slice(0,5).map(x=>k('',{n:x.n,s:'Esperando'}));
+  const w=col=>cur&&cur.col===col?[k('w',{n:cur.n,s:{construyendo:'Construyendo…',comprobando:'Comprobando…',revisando:'Revisando…'}[col]})]:[];
+  const ok=drafts.filter(d=>d.status==='publicada').slice(0,5).map(d=>k('g',{n:d.n,s:'✓ En la web'}));
+  const cols=[['En cola',q,''],['Construyendo',w('construyendo'),'Claude'],['Comprobando',w('comprobando'),'Claude'],['Revisando',w('revisando'),'Claude'],['Publicada',ok,'']];
+  $('#kan').innerHTML=cols.map(([t,l,c],i)=>`<div class="col${i===4?' ok':''}"><h4>${t}${c?'<small>'+c+'</small>':''}</h4>${l.join('')}</div>`).join('');
+  $('#actB').innerHTML=drafts.slice(0,8).map(d=>{const t=d.pubAt||d.created||0,S={publicada:['','Publicada'],borrador:['a','Para revisar'],fallo:['r','Descartada']}[d.status]||['a','Para revisar'];return`<tr><td>${hms(t)}</td><td>«${esc(d.n)}» · Todos los países</td><td><span class="pc ${S[0]}">${S[1]}</span></td><td>${ago(t)}</td></tr>`}).join('')||'<tr><td colspan="4" class="mut">La fábrica todavía no ha hecho nada. Arrancará sola en unos segundos.</td></tr>';
+}
+$('#ind').onclick=()=>{const a=$('#pop');a.hidden=!a.hidden;$('#ind').classList.toggle('on',!a.hidden);$('#pRit').value=$('#fRit').value;if(!a.hidden)$('#pIdea').focus()};
+$('#pRit').onchange=()=>{$('#fRit').value=$('#pRit').value;saveCfg();$('#pSt').textContent='Ritmo cambiado.'};
+$('#pGo').onclick=async()=>{const v=$('#pIdea').value.trim();if(!v)return;if(dupOf(v)){$('#pSt').textContent='Ya existe una parecida: «'+dupOf(v)+'».';return}
+  await saveIdeas([{n:v.slice(0,70),t:'',p:'Indicación tuya'}].concat(ideas()));$('#pIdea').value='';$('#pSt').textContent='Apuntada: será la siguiente en fabricarse.';nextAt=Math.min(nextAt||Infinity,Date.now()+5000);renderBoard()};
+function setView(v){view=v;document.querySelectorAll('.sn button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  ['visitas','fabrica','ingresos'].forEach(k=>$('#v-'+k).hidden=k!==v);const n={visitas:'Visitas',fabrica:'Fábrica',ingresos:'Ingresos'}[v];$('#vT').textContent=n;$('#bcV').textContent=n;store.set('cuadra-view',v)}
+document.querySelector('.sn').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
+$('#bell').onclick=()=>setView('fabrica');
+$('#per').onclick=e=>{const b=e.target.closest('button');if(!b)return;per=+b.dataset.d;$('#per').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderKP()};
+['#rpm','#ctr','#cpc'].forEach(s=>$(s).oninput=()=>{store.set('cuadra-inc',{rpm:$('#rpm').value,ctr:$('#ctr').value,cpc:$('#cpc').value});renderKP()});
+setInterval(()=>{if(location.hash!=='#panel')return;const s=Math.round((Date.now()-lastUpd)/1000);$('#upd').textContent=s<5?'Actualizado ahora':'Actualizado hace '+(s<60?s+' s':Math.round(s/60)+' min');if(view==='fabrica')renderBoard()},5000);
+const tip=$('#tip');
+document.querySelector('.main').addEventListener('mousemove',e=>{const b=e.target.closest('.b'),el=b&&b.closest('.bc2');if(!b||!el||!el._rows){tip.hidden=true;return}
+  const r=el._rows[+b.dataset.i];tip.innerHTML=`<b>${esc(r.l)}</b>${r.tip.map(([k,v])=>`<p><i></i>${esc(k)}: ${esc(v)}</p>`).join('')}${r.note?`<small>${esc(r.note)}</small>`:''}`;tip.hidden=false;
+  const m=document.querySelector('.main').getBoundingClientRect();tip.style.left=Math.min(e.clientX-m.left+14,m.width-200)+'px';tip.style.top=(e.clientY-m.top+document.querySelector('.main').scrollTop-10)+'px'});
+document.querySelector('.main').addEventListener('mouseleave',()=>tip.hidden=true);
+$('#exp').onclick=()=>{const days=lastDays(per),I=inc();const csv='fecha,visitas,anuncios_usd,afiliados_usd\n'+days.map(d=>{const v=visitsDay(dayKey(d)),x=I(v);return dayKey(d)+','+v+','+x.a.toFixed(2)+','+x.f.toFixed(2)}).join('\n');
+  const s=$('#exp span');navigator.clipboard?.writeText(csv).then(()=>s.textContent='CSV copiado',()=>s.textContent='No se pudo copiar');setTimeout(()=>s.textContent='Exportar',1800)};
+$('#dq').oninput=e=>{const q=norm(e.target.value.trim()),s=$('#dsug');if(!q){s.hidden=true;return}const r=C.filter(c=>norm(c.n).includes(q)).slice(0,6);
+  s.innerHTML=r.length?r.map(c=>`<a href="#c-${c.id}">${esc(c.n)}</a>`).join(''):'<p class="st" style="padding:8px">Sin resultados</p>';s.hidden=false};
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&location.hash==='#panel'){e.preventDefault();$('#dq').focus()}});
+/* Search Console CSV */
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"')q=true;else if(c===','||c===';'){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+$('#gsc').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const rows=parseCSV(await file.text()).filter(r=>r.length>=3);const hd=rows.shift().map(x=>x.toLowerCase());
+  const ci=hd.findIndex(x=>/clic|click/.test(x)),ii=hd.findIndex(x=>/impres/.test(x));
+  const data=rows.map(r=>({k:String(r[0]).slice(0,120),c:parseFloat(String(r[ci]).replace(/\./g,'').replace(',','.'))||0,i:parseFloat(String(r[ii]).replace(/\./g,'').replace(',','.'))||0})).sort((a,b)=>(b.c-a.c)||(b.i-a.i)).slice(0,60);
+  await db.doc('private/gsc').set({rows:data,file:file.name.slice(0,80),at:Date.now()});log('Importados '+data.length+' datos de Search Console')}catch(err){$('#gscSt').textContent='No se pudo leer el archivo: '+(err.message||err)}};
+function renderGsc(){const g=priv.gsc;if(!g||!g.rows){$('#gscSt').textContent='Exporta desde Search Console › Rendimiento › Exportar › CSV y súbelo aquí.';$('#gscTop').innerHTML='';return}
+  $('#gscSt').textContent=g.file+' · '+g.rows.length+' filas. Lo más buscado:';$('#gscTop').innerHTML=g.rows.slice(0,8).map(r=>`<li>${esc(r.k)} · <b>${num(r.c,0)}</b> clics · ${num(r.i,0)} impr.</li>`).join('')}
+/* ideas */
+function ideas(){return(priv.ideas&&priv.ideas.list)||[]}
+async function saveIdeas(list){await db.doc('private/ideas').set({list:list.slice(0,40),at:Date.now()})}
+function renderIdeas(){const l=ideas();$('#ideas').innerHTML=l.length?l.map((x,i)=>`<div class="it"><div class="row"><b>${esc(x.n)}</b><span class="chip">${esc(tName(TEMAS.some(t=>t[0]===x.t)?x.t:'rapidas'))}</span></div><p>${esc(x.p||'')}</p><div class="btns"><button class="btn" data-i="${i}" data-x="mk">Crear ahora</button><button class="btn" data-i="${i}" data-x="no">Descartar</button></div></div>`).join(''):'<p class="st">No hay ideas en cola.</p>'}
+$('#ideas').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const l=ideas().slice(),i=+b.dataset.i,x=l[i];if(!x)return;
+  if(b.dataset.x==='no'){l.splice(i,1);await saveIdeas(l)}else make(false,x)};
+async function findIdeas(){
+  if(busy||!sample)return;busy=true;lock(true);$('#ideaSt').textContent='Buscando calculadoras parecidas a lo que trae visitas…';setPhase('mira');await new Promise(r=>setTimeout(r,1500));setPhase('busca');
+  const tot={};lastDays(28).forEach(d=>{const s=stats['d-'+dayKey(d)];if(s)for(const k in s)if(k!=='_t')tot[k]=(tot[k]||0)+s[k]});
+  const top=Object.entries(tot).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>(byId(k)||{n:k}).n+' ('+v+' visitas)');
+  const g=(priv.gsc&&priv.gsc.rows||[]).slice(0,25).map(r=>r.k+' ('+r.c+' clics, '+r.i+' impresiones)');
+  const have=C.map(c=>c.n).concat(drafts.map(d=>d.n),ideas().map(x=>x.n)).join('; ');
+  const tt={};for(const k in tot){const c=byId(k);if(c)tt[c.t]=(tt[c.t]||0)+tot[k]}
+  const sty=Object.entries(tt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,v])=>tName(t)+' ('+v+' visitas)');
+  const prompt=`Trabajas para Cuadra, una web de calculadoras en español que vive de visitas de Google.
+Calculadoras que más visitas traen en la web: ${top.join('; ')||'todavía sin datos'}.
+Búsquedas y páginas de Google Search Console: ${g.join('; ')||'sin datos importados'}.
+Temas que mejor funcionan (haz más de ese estilo): ${sty.join('; ')||'todavía sin datos'}.
+Ya existen o están en cola (no repitas ninguna ni hagas una casi igual): ${have}.
+Propón 8 calculadoras nuevas que la gente busque mucho en Google en España y Latinoamérica, parecidas o complementarias a las que mejor funcionan. Al menos la mitad deben ser del estilo de los temas que mejor funcionan. Prioriza búsquedas con mucho volumen y poca competencia (más concretas que las de las webs grandes). Si no hay datos, elige las de más búsquedas que conozcas. Que se puedan resolver con fórmulas sencillas y no dependan de leyes fiscales de un país concreto.
+Temas válidos (id): ${TEMAS.map(t=>t[0]+' = '+t[1]).join(', ')}.
+Devuelve solo JSON: {"ideas":[{"n":"Nombre corto","t":"id-de-tema","p":"Por qué traerá visitas, en una frase"}]}`;
+  try{const r=await sample.json(prompt,{modelTier:'default'});await spend(0,1);const nw=(r.ideas||[]).filter(x=>x&&x.n&&!dupOf(x.n)&&!ideas().some(y=>sim(x.n,y.n))).map(x=>({n:String(x.n).slice(0,70),t:TEMAS.some(t=>t[0]===x.t)?x.t:'rapidas',p:String(x.p||'').slice(0,200)}));
+    await saveIdeas(ideas().concat(nw));$('#ideaSt').textContent=nw.length+' ideas nuevas en cola.';log('Ideas encontradas: '+nw.length)}
+  catch(err){$('#ideaSt').textContent=err&&err.code==='rate_limited'?'Claude pide una pausa. Inténtalo más tarde.':'No se pudieron buscar ideas: '+(err.message||err)}
+  busy=false;lock(false);setPhase('')}
+$('#fIdeas').onclick=findIdeas;
+/* panel */
+const logEl=()=>$('#fLog');
+
+function log(t){const d=new Date();const li=document.createElement('li');li.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' · '+t;logEl().prepend(li)}
+function lock(on){['#fGo','#fIdeas'].forEach(s=>$(s).disabled=on||!sample)}
+function showPanel(){
+  $('#noOwner').hidden=owner;$('#fabUI').hidden=!owner;
+  $('#noOwnerTxt').textContent=ownerChecked?'Esta página solo la puede ver el propietario de la web.':'Comprobando acceso…';
+  if(!owner)return;
+  const cfg=store.get('cuadra-fab',{});$('#fAuto').checked=cfg.auto!==false;$('#fPub').checked=cfg.pub!==false;if(cfg.bud)$('#fBud').value=cfg.bud;if(cfg.rit&&cfg.v>=3)$('#fRit').value=cfg.rit;$('#dom').value=cfg.dom||'';
+  lock(busy);if(!sample)$('#fSt').textContent='Claude no está disponible en esta vista. Abre la web desde claude.ai con tu cuenta.';
+  const ic=store.get('cuadra-inc',null);if(ic){$('#rpm').value=ic.rpm;$('#ctr').value=ic.ctr;$('#cpc').value=ic.cpc}
+  setView(store.get('cuadra-view','visitas'));
+  me?.me?.().then(p=>{const n=(p&&p.name)||'';if(n){$('#whoN').textContent=n;$('#av').textContent=n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()}}).catch(()=>{});
+  renderLine();renderKP();renderIdeas();renderGsc();renderSmap();startAuto();
+}
+function saveCfg(){store.set('cuadra-fab',{v:3,rit:$('#fRit').value,auto:$('#fAuto').checked,pub:$('#fPub').checked,bud:$('#fBud').value,dom:$('#dom').value.trim()});stopAuto();startAuto();renderKP();renderSmap()}
+['#fAuto','#fPub','#fBud','#dom','#fRit'].forEach(s=>$(s).onchange=saveCfg);
+function renderSmap(){if(!owner)return;const dom=($('#dom').value.trim()||'https://tudominio.com').replace(/\/+$/,'');
+  $('#smap').value='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+C.flatMap(c=>[`  <url><loc>${esc(dom)}/calculadoras/${c.id}/</loc></url>`].concat(PAISES.map(p=>`  <url><loc>${esc(dom)}/${p[0]}/calculadoras/${c.id}/</loc></url>`))).join('\n')+'\n</urlset>'}
+$('#smapCopy').onclick=e=>{navigator.clipboard?.writeText($('#smap').value).then(()=>e.target.textContent='Copiado',()=>e.target.textContent='No se pudo copiar');setTimeout(()=>e.target.textContent='Copiar sitemap',1600)};
+let timer=null,nextAt=0;
+function plan(){if($('#fRit').value==='i')return Date.now()+2000;const B=+$('#fBud').value||2016,left=B-(budget().made||0);if(left<=0)return 0;const r=+$('#fRit').value;return Date.now()+(r?r*60000:Math.max(5*60000,(weekEnd()-Date.now())/left))}
+function startAuto(){if(timer||!$('#fAuto').checked||location.hash!=='#panel'||!sample)return;nextAt=Date.now()+8000;
+  timer=setInterval(tick,$('#fRit').value==='i'?3000:30000);log('Fábrica automática en marcha, repartiendo el presupuesto en la semana');renderKP()}
+function stopAuto(){if(timer){clearInterval(timer);timer=null;nextAt=0}}
+async function tick(){if(busy||Date.now()<nextAt)return;const B=+$('#fBud').value||2016;if($('#fRit').value!=='i'&&(budget().made||0)>=B){$('#budSt').textContent='Presupuesto de la semana gastado. Vuelve el lunes.';return}
+  if(!ideas().length)await findIdeas();else await make(true,ideas()[0]);nextAt=plan()||weekEnd();renderKP()}
+function renderLine(){
+  if(!owner||!drafts.length)return;
+  const lab={publicada:['ok','Publicada'],borrador:['','Borrador'],fallo:['ko','Descartada']};
+  $('#fLine').innerHTML=drafts.slice(0,60).map(d=>{const L=lab[d.status]||lab.borrador;return`<div class="it"><div class="row"><b>${esc(d.n||d.id)}</b><span class="chip ${L[0]}">${L[1]}</span></div><p>${esc((TEMAS.find(x=>x[0]===d.t)||['',''])[1])} · ${esc(d.d||'')}</p><p>${esc((d.tests||[]).join(' · '))}</p>
+  <div class="btns">${d.status!=='fallo'?`<button class="btn" data-x="ver" data-id="${esc(d.id)}">Probar</button>`:''}${d.status==='borrador'?`<button class="btn" data-x="pub" data-id="${esc(d.id)}">Publicar</button>`:''}${d.status==='publicada'?`<button class="btn" data-x="ret" data-id="${esc(d.id)}">Retirar de la web</button>`:''}<button class="btn" data-x="del" data-id="${esc(d.id)}">Borrar</button></div></div>`}).join('');
+}
+$('#fLine').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=drafts.find(x=>x.id===b.dataset.id);if(!d)return;
+  try{
+   if(b.dataset.x==='ver'){const c=build(d);form(c,$('#fPrev'),false);$('#fPrev').scrollIntoView({block:'nearest'})}
+   if(b.dataset.x==='pub'){await db.doc('calcs/'+d.id).set(pubData(d));await db.doc('drafts/'+d.id).set({...d,status:'publicada',pubAt:Date.now()});log('Publicada: '+d.n)}
+   if(b.dataset.x==='ret'){await db.doc('calcs/'+d.id).delete();await db.doc('drafts/'+d.id).set({...d,status:'borrador'});log('Retirada: '+d.n)}
+   if(b.dataset.x==='del'){if(b.textContent!=='Confirmar borrado'){b.textContent='Confirmar borrado';return}if(d.status==='publicada')await db.doc('calcs/'+d.id).delete();await db.doc('drafts/'+d.id).delete();log('Borrada: '+d.n)}
+  }catch(err){log('Error: '+(err.message||err))}};
+const pubData=d=>({id:d.id,t:d.t,n:d.n,d:d.d,h:d.h,f:d.f,r:d.r,seo:d.seo||null,created:d.created});
+const STOP=new Set('calculadora calcular calcula de la el los las en y para un una del por cuanto cuánto al tu mi que con o a se lo su como cómo online gratis'.split(' '));
+const toks=s=>new Set(norm(String(s)).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(es|s)$/,'')));
+function sim(n,x){const a=toks(n),b=toks(x);if(!a.size||!b.size)return false;let i=0;a.forEach(w=>{if(b.has(w))i++});return i/Math.min(a.size,b.size)>=0.75||i/(a.size+b.size-i)>=0.5}
+function dupOf(n){for(const x of C.map(c=>c.n).concat(drafts.filter(d=>d.status!=='fallo').map(d=>d.n)))if(sim(n,x))return x;return null}
+let busy=false;
+async function make(auto,idea){
+  if(busy||!sample)return;busy=true;lock(true);
+  const own=!idea&&$('#fIdea').value.trim();if(!idea&&!own)idea=ideas()[0];
+  const t=idea?idea.t:'',what=idea?idea.n:own;
+  const st=$('#fSt');
+  if(!what){st.textContent='No hay ideas en cola. Busca ideas o escribe una propia.';busy=false;lock(false);return}
+  if(idea&&dupOf(what)){const l=ideas().filter(x=>x.n!==idea.n);await saveIdeas(l);log('Saltada por repetida: '+what);busy=false;lock(false);return}
+  st.textContent='Creando «'+what+'»…';setPhase('crea',{n:what,col:'construyendo'});
+  const existing=C.map(c=>c.n).concat(drafts.map(d=>d.n)).join('; ');
+  const prompt=`Eres la fábrica de calculadoras de Cuadra, una web de calculadoras en español.
+Ya existen estas calculadoras, no hagas una casi igual: ${existing}.
+Crea la calculadora «${what}»${t?' del tema "'+t+'"':''}.${idea&&idea.p?' Motivo: '+idea.p:''}
+Temas válidos (id): ${TEMAS.map(x=>x[0]).join(', ')}.
+Devuelve solo un objeto JSON con esta forma:
+{"id":"nombre-en-kebab-case","t":"id-de-tema","n":"Nombre corto","d":"Una frase que diga qué calcula","f":[{"i":"capital","l":"Etiqueta del dato","v":1000,"u":"m"}],"r":[{"l":"Etiqueta del resultado","e":"capital*2","f":"m"}],"h":"Cómo se calcula, en una o dos frases claras","seo":{"kw":"búsqueda principal en Google","title":"Título SEO de hasta 60 caracteres con la búsqueda principal al principio","desc":"Meta descripción de 140 a 160 caracteres que invite a hacer clic","intro":"Párrafo de 2 o 3 frases que responda directamente a la búsqueda","pasos":["Paso 1 para usarla","Paso 2"],"ejemplo":"Un ejemplo resuelto con números concretos","faq":[{"q":"Pregunta que la gente busca en Google","a":"Respuesta corta y correcta"}]}}
+Reglas:
+- seo: escrito para posicionar en Google en España y Latinoamérica: la búsqueda principal en el título, la intro y alguna pregunta, sin relleno ni repetir palabras clave de forma forzada. De 3 a 5 preguntas frecuentes reales. Usa la palabra «dinero» o «importe» en vez de una moneda concreta, porque la página se adapta a cada país.
+- f: de 2 a 6 datos numéricos. "i" en minúsculas, sin espacios ni tildes (letras, números o _). "v" es un valor por defecto realista. "u" es una de: m (dinero), %, años, meses, días, h, km, kg, L, kWh, unid. o "" (vacío).
+- Los porcentajes se escriben como 5 (no 0.05): divide entre 100 en las fórmulas.
+- r: de 2 a 5 resultados; el primero es el principal. "e" solo usa números, los "i" de los datos, + - * / ^ ( ), comparaciones < > <= >= == !=, && ||, el operador ? :, y las funciones min max abs round floor ceil sqrt ln log10 exp pow. Nada más: sin sumatorios, bucles ni texto.
+- "f" del resultado: m (dinero), p (porcentaje, el valor ya en %), n (número con decimales) o n0 (número entero).
+- Evita divisiones entre cero con los valores por defecto. Nada que dependa de leyes o impuestos concretos de un país.
+- Textos en español de España, claros y sencillos.`;
+  const dropIdea=async()=>{if(idea){const l=ideas().filter(x=>x.n!==idea.n);await saveIdeas(l)}};
+  let d,c,res,calls=0;
+  const fail=async msg=>{st.textContent='Descartada: '+msg;log((auto?'Auto · ':'')+'Descartada «'+what+'»: '+msg);
+    const id=(String((d&&d.id)||what).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,50)||'calc')+'-x'+Date.now().toString(36);
+    try{await db.doc('drafts/'+id).set({id,t:(d&&TEMAS.some(x=>x[0]===d.t))?d.t:(t||'rapidas'),n:String((d&&d.n)||what).slice(0,70),d:String((d&&d.d)||'').slice(0,160),status:'fallo',tests:[String(msg).slice(0,240)],created:Date.now()})}catch(e){}};
+  try{
+    d=await sample.json(prompt,{modelTier:'default'});calls++;
+    c=build(d);
+    {const dp=dupOf(c.n)||(c.seo&&c.seo.kw&&dupOf(c.seo.kw));if(dp)throw Error('repetida: se parece a «'+dp+'»')}
+    if(C.some(x=>x.id===c.id)||drafts.some(x=>x.id===c.id)){c.id=c.id+'-'+Date.now().toString(36).slice(-4);c.src.id=c.id}
+    setPhase('crea',{n:c.n,col:'comprobando'});await new Promise(r=>setTimeout(r,1200));res=test(c);
+    if(!res.ok){await fail(res.out.filter(x=>!x.includes('correcta')).join(' · '))}
+    else{
+      st.textContent='Revisando «'+c.n+'»…';setPhase('crea',{n:c.n,col:'revisando'});
+      const base=Object.fromEntries(c.f.map(x=>[x[0],x[2]]));const shown=c.c(base).r.map(([l,v])=>l+': '+v).join('; ');
+      const rv=await sample.json(`Revisa esta calculadora antes de publicarla en una web pública. Comprueba que las fórmulas son correctas para lo que dice calcular, que las etiquetas son claras, que los resultados con los valores por defecto son razonables y que el texto SEO (título, descripción, ejemplo y preguntas) es correcto, coincide con las fórmulas y no tiene datos falsos. El ejemplo del texto debe dar el mismo resultado que la calculadora.
+Calculadora: ${JSON.stringify(c.src)}
+Resultados con los valores por defecto: ${shown}
+Devuelve solo JSON: {"ok":true o false,"motivo":"una frase"}`,{modelTier:'quick'});calls++;
+      if(!rv||rv.ok!==true){await fail('la revisión la rechazó: '+String(rv&&rv.motivo||'sin motivo'))}
+      else{
+        const doc={...c.src,id:c.id,n:c.n,d:c.d,h:c.h,created:Date.now(),tests:res.out.concat('Revisión: '+String(rv.motivo||'correcta').slice(0,200)),status:$('#fPub').checked?'publicada':'borrador'};
+        setPhase('publica');doc.pubAt=Date.now();await db.doc('drafts/'+c.id).set(doc);
+        if(doc.status==='publicada')await db.doc('calcs/'+c.id).set(pubData(doc));
+        st.textContent=(doc.status==='publicada'?'Publicada: ':'Lista para revisar: ')+c.n;log((auto?'Auto · ':'')+st.textContent);
+        if(!idea)$('#fIdea').value='';form(build(doc),$('#fPrev'),false);
+      }
+    }
+    await dropIdea();await spend(1,calls);
+  }catch(err){
+    if(err&&err.code==='rate_limited'){st.textContent='Claude pide una pausa. Se reintentará más tarde.';log('Límite de uso: pausa');nextAt=Date.now()+30*60000}
+    else if(err&&err.code==='not_granted'){st.textContent='No has dado permiso para usar Claude en esta página.';stopAuto()}
+    else{await fail(err.message||String(err));await dropIdea();await spend(1,calls)}
+  }
+  busy=false;lock(false);setTimeout(()=>{if(!busy)setPhase('')},1500);
+}
+$('#fGo').onclick=()=>make(false);
+
+
+
+window.addEventListener('hashchange',route);
+renderHome();route();
+}
+</script>
+</body>
+</html>
