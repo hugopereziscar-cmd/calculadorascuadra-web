@@ -12,7 +12,7 @@ const formFn=seg('function unit(u)','function card(c,tag)');
 const engine=seg('function cleanSeo(','/* ---------- datos');
 const fnc=seg('const FN=','function cleanSeo(');
 const rd=f=>{try{const v=JSON.parse(fs.readFileSync(path.join(__dirname,f),'utf8'));return Array.isArray(v)?v.map(x=>x&&x.data&&!x.n?Object.assign({id:x.id},x.data):x):[]}catch(e){return []}};
-const _m=new Map();for(const d of rd('gen.json').concat(rd('calcs.json')))if(d&&d.id&&d.n&&Array.isArray(d.f)&&Array.isArray(d.r))_m.set(d.id,d);
+const _m=new Map();for(const d of rd('gen.json').concat(rd('calcs.json'),rd('extra.json')))if(d&&d.id&&d.n&&Array.isArray(d.f)&&Array.isArray(d.r))_m.set(d.id,d);
 const GEN=[..._m.values()];
 const app=`{\n${helpers.replace(/let P=PAISES\.find[^\n]*\n/,"let P=PAISES.find(p=>p[0]===(document.body.dataset.pais||''))||PAISES.find(p=>p[0]===store.get('cuadra-pais','es'))||PAISES[0];\n")}\n${base}\n${fnc}\n${engine}\nconst GEN=${JSON.stringify(GEN).replace(/</g,'\\u003c')};\nconst C=BASE.concat(GEN.map(d=>{try{return build(d)}catch(e){return null}}).filter(Boolean));\n${formFn}
 const id=document.body.dataset.calc;const c=id&&C.find(x=>x.id===id);if(c)form(c,document.getElementById('vc'),false);
@@ -23,7 +23,25 @@ q.oninput=()=>{const v=norm(q.value.trim());if(!v){sug.hidden=true;return}const 
 // node-side data for text
 const ctx={};new Function('ctx',`const document={querySelector(){return null}};const localStorage=null;\n${helpers.replace(/let P=PAISES\.find[^\n]*\n/,'let P=PAISES[0];\n')}\n${base}\nctx.BASE=BASE;ctx.TEMAS=TEMAS;ctx.PAISES=PAISES;`)(ctx);
 const {BASE,TEMAS,PAISES}=ctx;
-const ALL=BASE.map(c=>({id:c.id,t:c.t,n:c.n,d:c.d,h:c.h,seo:null})).concat(GEN.map(d=>({id:d.id,t:d.t,n:d.n,d:d.d,h:d.h,seo:d.seo||null})));
+const CONT=(()=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'contenido.json'),'utf8'))}catch(e){return {}}})();
+const ALL=BASE.map(c=>({id:c.id,t:c.t,n:c.n,d:c.d,h:c.h,seo:null})).concat(GEN.map(d=>({id:d.id,t:d.t,n:d.n,d:d.d,h:d.h,seo:d.seo||null,paises:Array.isArray(d.paises)&&d.paises.length?d.paises:null})));
+for(const c of ALL)if(CONT[c.id])c.seo=Object.assign({},c.seo||{},CONT[c.id]);
+const BYID=new Map(ALL.map(c=>[c.id,c]));
+// disponible en el país p (null = versión general)
+const okP=(c,p)=>!c.paises||(p?c.paises.includes(p[0]):c.paises.includes('es'));
+const cHref=(c,p)=>(p&&!c.paises?'/'+p[0]:'')+'/calculadoras/'+c.id+'/';
+// texto con enlaces internos: [palabras](id)
+const rich=(t,p)=>esc(t).replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g,(m,txt,id)=>{const x=BYID.get(id);return x&&okP(x,p)?`<a href="${cHref(x,p)}">${txt}</a>`:txt});
+const plain=t=>String(t||'').replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g,'$1');
+// calculadoras relacionadas: primero las elegidas a mano (rel), luego por palabras en común y tema
+const STOP=new Set('de del la las el los y o u en a al por para con sin un una unos unas que se es mi tu tus mis su sus cuanto cuanta cuantos cuantas como calculadora calcular calculo lo le si ya mes meses ano anos dia dias'.split(' '));
+const toks=c=>new Set((c.n+' '+c.id.replace(/-/g,' ')+' '+((c.seo&&c.seo.kw)||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(es|s)$/,'')));
+const TK=new Map(ALL.map(c=>[c.id,toks(c)]));
+const RELC=new Map();
+const related=c=>{if(RELC.has(c.id))return RELC.get(c.id);const a=TK.get(c.id);const out=[];const seen=new Set([c.id]);
+  for(const id of (c.seo&&c.seo.rel)||[]){const x=BYID.get(id);if(x&&!seen.has(id)){out.push(x);seen.add(id)}}
+  const sc=ALL.filter(x=>!seen.has(x.id)).map(x=>{let k=0;for(const w of TK.get(x.id))if(a.has(w))k++;return [x,k*2+(x.t===c.t?1.5:0)+(x.seo&&x.seo.guia?0.5:0)]}).filter(x=>x[1]>=1.5).sort((x,y)=>y[1]-x[1]);
+  for(const [x] of sc)out.push(x);RELC.set(c.id,out);return out};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tName=t=>(TEMAS.find(x=>x[0]===t)||['',''])[1];
 const ICO={trabajo:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',impuestos:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',jubilacion:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',inversion:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',negocio:'<path d="M4 10h16l-1-5H5z"/><path d="M5 10v10h14V10M10 20v-5h4v5"/>',vivienda:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',ahorro:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.7c0 2.6-5 1.3-5 4 0 1.1 1 1.8 2.5 1.8s2.5-.6 2.5-1.5"/>',prestamos:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',cripto:'<path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><path d="M9 8h4.5a2 2 0 0 1 0 4H9zm0 4h5a2 2 0 0 1 0 4H9zM9 8v8"/>',rapidas:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',divisas:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',familia:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.8.3 5 2.7 5 5.8"/>',vehiculos:'<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/>'};
@@ -46,27 +64,29 @@ function page(c,p){
   const s=c.seo||{},en=p?' en '+p[1]:'',title=(s.title||('Calculadora de '+c.n.charAt(0).toLowerCase()+c.n.slice(1)))+en,desc=(s.desc||c.d)+(p?' Importes en '+p[2]+'.':'');
   const canon=p?`/${p[0]}/calculadoras/${c.id}/`:`/calculadoras/${c.id}/`;urls.push(canon);
   const ld={'@context':'https://schema.org','@graph':[{'@type':'WebApplication',name:title,applicationCategory:'FinanceApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0'},description:desc},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:DOM+'/'},{'@type':'ListItem',position:2,name:tName(c.t),item:DOM+'/#tema-'+c.t},{'@type':'ListItem',position:3,name:title,item:DOM+canon}]}].concat(s.faq&&s.faq.length?[{'@type':'FAQPage',mainEntity:s.faq.map(x=>({'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}))}]:[])};
-  const alt=`<link rel="alternate" hreflang="es" href="${DOM}/calculadoras/${c.id}/">`+PAISES.map(q=>`<link rel="alternate" hreflang="es-${q[3].split('-')[1]}" href="${DOM}/${q[0]}/calculadoras/${c.id}/">`).join('');
-  const rel=ALL.filter(x=>x.t===c.t&&x.id!==c.id).slice(0,8);
-  return head(title+' · Cuadra',desc,canon,alt+`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`)+`<body data-calc="${c.id}" data-pais="${p?p[0]:''}">${header}<main><section class="band"><div class="w lay"><div>
-<p class="crumb"><a href="/">Inicio</a> › <a href="/#tema-${c.t}">${esc(tName(c.t))}</a>${p?' › '+esc(p[1]):''}</p><h1 style="font-size:clamp(32px,4.4vw,50px)">${esc(title)}</h1><p class="lead">${esc(s.intro||c.d)}</p>
+  const alt=`<link rel="alternate" hreflang="es" href="${DOM}/calculadoras/${c.id}/">`+PAISES.filter(q=>okP(c,q)&&!c.paises).map(q=>`<link rel="alternate" hreflang="es-${q[3].split('-')[1]}" href="${DOM}/${q[0]}/calculadoras/${c.id}/">`).join('');
+  const rel=related(c).filter(x=>okP(x,p)).slice(0,6),same=ALL.filter(x=>x.t===c.t&&x.id!==c.id&&okP(x,p)&&!rel.includes(x)).slice(0,8);
+  const guia=Array.isArray(s.guia)?s.guia.filter(x=>x&&x.h&&x.p):[];
+  return head(title+' · Cuadra',desc,canon,alt+`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`)+`<body data-calc="${c.id}" data-pais="${p?p[0]:(c.paises?c.paises[0]:'')}">${header}<main><section class="band"><div class="w lay"><div>
+<p class="crumb"><a href="/">Inicio</a> › <a href="/#tema-${c.t}">${esc(tName(c.t))}</a>${p?' › '+esc(p[1]):''}</p><h1 style="font-size:clamp(32px,4.4vw,50px)">${esc(title)}</h1><p class="lead">${rich(s.intro||c.d,p)}</p>
 <div id="vc"><noscript>Activa JavaScript para usar la calculadora.</noscript></div>${afil(c.t,p&&p[0])}${ad}
 <div class="how"><h2>Cómo se calcula</h2><p>${esc(c.h)}</p>${s.pasos&&s.pasos.length?`<ol>${s.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</div>
-${s.ejemplo?`<div class="how"><h2>Ejemplo</h2><p>${esc(s.ejemplo)}</p></div>`:''}
+${s.ejemplo?`<div class="how"><h2>Ejemplo</h2><p>${rich(s.ejemplo,p)}</p></div>`:''}
+${guia.map(x=>`<div class="how"><h2>${esc(x.h)}</h2><p>${rich(x.p,p)}</p></div>`).join('')}
 ${s.faq&&s.faq.length?`<div class="how"><h2>Preguntas frecuentes</h2>${s.faq.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}</div>`:''}
-${rel.length?`<h2 style="margin:44px 0 18px;font-size:26px">Más de ${esc(tName(c.t).toLowerCase())}</h2><div class="grid">${rel.slice(0,6).map(x=>`<a class="card" href="${p?'/'+p[0]:''}/calculadoras/${x.id}/"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></a>`).join('')}</div>`:''}
+${rel.length?`<h2 style="margin:44px 0 18px;font-size:26px">Calculadoras relacionadas</h2><div class="grid">${rel.map(x=>`<a class="card" href="${cHref(x,p)}"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></a>`).join('')}</div>`:''}
 </div><aside class="aside2">
-<div class="box"><h3>País y moneda</h3><div class="f">${paisSel()}</div></div>
-${rel.length?`<div class="box"><h3>${esc(tName(c.t))}</h3>${rel.slice(0,8).map(x=>`<a href="${p?'/'+p[0]:''}/calculadoras/${x.id}/">${esc(x.n)}</a>`).join('')}</div>`:''}
+${c.paises?'':`<div class="box"><h3>País y moneda</h3><div class="f">${paisSel()}</div></div>`}
+${same.length?`<div class="box"><h3>Más de ${esc(tName(c.t).toLowerCase())}</h3>${same.map(x=>`<a href="${cHref(x,p)}">${esc(x.n)}</a>`).join('')}</div>`:''}
 <div class="box"><h3>Otros temas</h3>${BYT.filter(x=>x[0]!==c.t).slice(0,6).map(([t,n])=>`<a href="/#tema-${t}">${esc(n)}</a>`).join('')}</div>
 ${ad}
 </aside></div>
-<div class="w"><div class="box" style="margin-top:36px"><h3>Esta calculadora en otros países</h3><div class="paises">${PAISES.filter(q=>q!==p).map(q=>`<a href="/${q[0]}/calculadoras/${c.id}/">${esc(q[1])}</a>`).join('')}</div></div></div>
+${c.paises?'':`<div class="w"><div class="box" style="margin-top:36px"><h3>Esta calculadora en otros países</h3><div class="paises">${PAISES.filter(q=>q!==p).map(q=>`<a href="/${q[0]}/calculadoras/${c.id}/">${esc(q[1])}</a>`).join('')}</div></div></div>`}
 </section></main>${footer}<script src="/assets/app.js"></script></body></html>`;
 }
-for(const c of ALL){write(`calculadoras/${c.id}/index.html`,page(c,null));for(const p of PAISES)write(`${p[0]}/calculadoras/${c.id}/index.html`,page(c,p))}
+for(const c of ALL){write(`calculadoras/${c.id}/index.html`,page(c,null));for(const p of PAISES.filter(q=>okP(c,q)&&!c.paises))write(`${p[0]}/calculadoras/${c.id}/index.html`,page(c,p))}
 // home
-const TOP=['interes-compuesto','porcentajes','cuota-hipoteca','iva','cuota-prestamo','dias-entre-fechas','tarifa-freelance','hipoteca-maxima'];
+const TOP=['sueldo-neto','interes-compuesto','porcentajes','cuota-hipoteca','iva','cuota-prestamo','dias-entre-fechas','tarifa-freelance','hipoteca-maxima'];
 const card=c=>`<a class="card" href="/calculadoras/${c.id}/"><span class="tag">${esc(tName(c.t))}</span><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p></a>`;
 urls.unshift('/');
 write('index.html',head('Calculadoras online gratis de dinero, hipoteca, sueldo e impuestos · Cuadra',`Más de ${ALL.length} calculadoras gratuitas para ${PAISES.length} países: hipoteca, préstamos, sueldo, impuestos, inversión, ahorro y cuentas del día a día.`,'/')+`<body data-calc="">${header}<main>
@@ -74,7 +94,7 @@ write('index.html',head('Calculadoras online gratis de dinero, hipoteca, sueldo 
 <h1>Haz que tus cuentas <em>cuadren</em>, en segundos</h1>
 <p class="sub">Hipoteca, sueldo, impuestos, ahorro o inversión: calculadoras claras, precisas y adaptadas a la moneda de tu país.</p>
 <div class="find"><input id="q" type="search" placeholder="Busca: hipoteca, IVA, sueldo…" autocomplete="off" aria-label="Buscar calculadora"><div class="sug" id="sug" hidden></div></div>
-<div class="quick"><span>Populares:</span>${[['cuota-hipoteca','Hipoteca'],['iva','IVA'],['porcentajes','Porcentajes'],['interes-compuesto','Interés compuesto'],['cuota-prestamo','Préstamo'],['dias-entre-fechas','Días entre fechas']].filter(x=>ALL.some(c=>c.id===x[0])).map(([id,n])=>`<a href="/calculadoras/${id}/">${n}</a>`).join('')}</div></div></section>
+<div class="quick"><span>Populares:</span>${[['sueldo-neto','Sueldo neto'],['cuota-hipoteca','Hipoteca'],['iva','IVA'],['porcentajes','Porcentajes'],['interes-compuesto','Interés compuesto'],['cuota-prestamo','Préstamo'],['dias-entre-fechas','Días entre fechas']].filter(x=>ALL.some(c=>c.id===x[0])).map(([id,n])=>`<a href="/calculadoras/${id}/">${n}</a>`).join('')}</div></div></section>
 <section class="band" id="temas"><div class="w"><div class="hd"><div><span class="kick">Explora</span><h2>Encuentra tu calculadora por tema</h2></div></div><div class="tiles">${BYT.map(([t,n,d,l])=>`<a class="tile" href="#tema-${t}"><span class="ic">${ico(t)}</span><span><b>${esc(n)}</b><small>${l.length} calculadoras</small></span></a>`).join('')}</div></div></section>
 <section class="band" id="mas-buscadas"><div class="w"><div class="hd"><div><span class="kick">Lo más buscado</span><h2>Las calculadoras más usadas</h2></div></div><div class="grid">${TOP.map(id=>ALL.find(c=>c.id===id)).filter(Boolean).map(card).join('')}</div></div></section>
 <div class="w">${ad}</div>

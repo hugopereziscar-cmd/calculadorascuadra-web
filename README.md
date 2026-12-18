@@ -15,3 +15,8 @@ Web estática de calculadoras "Cuadra".
 
 - Comando de compilación: `node gen.js https://calculadorascuadra.com`
 - Directorio de salida: `out`
+
+## Contenido SEO (desde 2026-12-18)
+- `contenido.json`: texto ampliado (intro, secciones de guía, ejemplo, preguntas frecuentes y calculadoras relacionadas `rel`) para las calculadoras con más búsquedas. Se mezcla por `id`. En los textos, `[palabras](id)` se convierte en un enlace interno.
+- `extra.json`: calculadoras hechas a mano (p. ej. `sueldo-neto`, IRPF 2026 de España). El campo `paises: ["es"]` hace que solo se publique la versión de España.
+- Cada calculadora enlaza a 6 relacionadas: primero las de `rel` y luego las que comparten más palabras y tema.

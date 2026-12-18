@@ -1,0 +1,297 @@
+{
+"_info": "Texto SEO ampliado para las calculadoras con más búsquedas. Se mezcla con la calculadora del mismo id al generar la web. En los textos, [palabras](id-de-calculadora) se convierte en un enlace interno. rel = calculadoras relacionadas que se enlazan primero.",
+
+"iva": {
+"kw": "calculadora IVA",
+"title": "Calculadora de IVA: añadir y quitar el IVA de un precio",
+"desc": "Calcula el IVA de cualquier importe al instante: suma el 21 %, 10 % o 4 % a una base o desglosa el IVA de un precio que ya lo incluye. Gratis y sin registro.",
+"intro": "Esta calculadora de IVA hace las dos cuentas que más se buscan: añadir el IVA a una base imponible para saber el precio final, y quitar el IVA de un precio que ya lo lleva para saber cuánto es la base y cuánto el impuesto. Escribe el importe, elige el tipo y verás los dos resultados a la vez.",
+"guia": [
+{"h": "Cómo añadir el IVA a un precio", "p": "Para pasar de base imponible a precio con IVA se multiplica: precio final = base × (1 + tipo / 100). Con el IVA general del 21 % basta con multiplicar por 1,21; con el reducido del 10 %, por 1,10, y con el superreducido del 4 %, por 1,04. Si solo quieres saber el impuesto, multiplica la base por el tipo y divide entre 100. Para porcentajes de cualquier otro tipo tienes la [calculadora de porcentajes](porcentajes)."},
+{"h": "Cómo quitar el IVA de un precio (el error más común)", "p": "Mucha gente resta el 21 % al precio final, pero así sale mal. Como el IVA se calculó sobre la base, para quitarlo hay que dividir: base = precio con IVA / 1,21. Por ejemplo, de 121 la base es 100 y el IVA 21; si restaras el 21 % de 121 te saldría 95,59, que no es correcto. La calculadora ya hace la división por ti en la línea «Si el importe ya lleva IVA»."},
+{"h": "Tipos de IVA en España y en otros países", "p": "En España hay tres tipos: el general del 21 % (la mayoría de productos y servicios), el reducido del 10 % (hostelería, transporte de viajeros, algunas obras en vivienda) y el superreducido del 4 % (pan, leche, huevos, fruta, libros, medicamentos). En Canarias no hay IVA sino IGIC, con un tipo general del 7 %. En Latinoamérica cambia el porcentaje: 16 % en México, 21 % en Argentina, 19 % en Colombia y Chile, 18 % en Perú y 22 % en Uruguay, entre otros. Escribe el tipo de tu país y la cuenta es la misma."},
+{"h": "IVA en facturas de autónomos", "p": "Si eres autónomo, a la base de la factura le sumas el IVA y le restas la retención de IRPF. Para ese caso usa la [calculadora de factura de autónomo](factura-autonomo), que hace las dos cuentas juntas."}
+],
+"pasos": ["Escribe el importe: la base si quieres añadir el IVA, o el precio final si quieres quitarlo.", "Elige el tipo de IVA (21 %, 10 %, 4 % u otro).", "Lee el precio con IVA y, debajo, la base y el IVA que lleva un precio que ya lo incluye."],
+"ejemplo": "Con un importe de 100 y el 21 %: el precio con IVA es 121 y el IVA a añadir, 21. Si esos 100 ya llevaban el IVA incluido, la base es 82,64 y el IVA, 17,36 (100 / 1,21 = 82,64).",
+"faq": [
+{"q": "¿Cómo se calcula el 21 % de IVA?", "a": "Multiplica la base por 0,21 para saber el IVA, o por 1,21 para saber el precio final con IVA. Por ejemplo, 200 × 1,21 = 242."},
+{"q": "¿Cómo quito el IVA de un precio?", "a": "Divide el precio entre 1 más el tipo: entre 1,21 para el 21 %, entre 1,10 para el 10 % y entre 1,04 para el 4 %. El resultado es la base; la diferencia con el precio es el IVA."},
+{"q": "¿Por qué no se puede restar el 21 % para quitar el IVA?", "a": "Porque el 21 % se calculó sobre la base, no sobre el precio final. Restar el 21 % del precio quita más de la cuenta. Lo correcto es dividir entre 1,21."},
+{"q": "¿Qué productos llevan IVA del 10 % y del 4 %?", "a": "En España, el 10 % se aplica a hostelería, transporte de viajeros y algunos alimentos, y el 4 % a productos básicos como pan, leche, huevos, frutas y verduras, libros y medicamentos."},
+{"q": "¿Cuál es el IVA en México, Argentina o Colombia?", "a": "En México el IVA general es del 16 %, en Argentina del 21 % y en Colombia del 19 %. En Chile es del 19 % y en Perú el IGV más el IPM suman un 18 %."}
+],
+"rel": ["factura-autonomo", "porcentajes", "extraer-iva-de-precio-con-iva-incluido", "iva-de-un-precio-con-varios-tipos", "descuento-en-cadena-con-iva", "margen"]
+},
+
+"cuota-hipoteca": {
+"kw": "calculadora hipoteca",
+"title": "Calculadora de hipoteca: cuota mensual e intereses",
+"desc": "Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que acabarás pagando al banco según el precio, la entrada, el interés y el plazo.",
+"intro": "Con esta calculadora de hipoteca sabes en segundos cuánto pagarás al mes, cuánto se lleva el banco en intereses y qué parte de la vivienda financias. Pon el precio de la casa, lo que tienes ahorrado para la entrada, el tipo de interés y los años de plazo.",
+"guia": [
+{"h": "Cómo se calcula la cuota de una hipoteca", "p": "Casi todas las hipotecas usan el sistema francés: pagas la misma cuota cada mes, pero al principio casi todo son intereses y al final casi todo es capital. La fórmula es cuota = C × r / (1 − (1 + r)^−n), donde C es lo que pides prestado, r el interés anual dividido entre 12 y n el número de meses. La calculadora resta la entrada del precio para saber el préstamo."},
+{"h": "Hipoteca fija, variable o mixta", "p": "En una hipoteca fija el interés no cambia y la cuota es siempre la misma. En una variable se revisa cada 6 o 12 meses según el euríbor más un diferencial, así que la cuota puede subir o bajar. La mixta tiene unos años a tipo fijo y después pasa a variable. Para comparar, calcula la cuota con el interés de cada oferta y, en la variable, prueba también con un interés un par de puntos más alto para ver si podrías asumirla."},
+{"h": "Cuánto necesitas ahorrado para comprar", "p": "Los bancos suelen financiar como mucho el 80 % del valor de tasación de una vivienda habitual, así que necesitas al menos el 20 % de entrada. Además hay que pagar los gastos de compra (impuestos, notaría, registro), que en España rondan el 10 % del precio en vivienda usada. Antes de buscar casa, mira [qué hipoteca te puedes permitir](hipoteca-maxima) con tus ingresos y si te compensa [comprar o alquilar](comprar-o-alquilar)."},
+{"h": "Cómo pagar menos intereses", "p": "Hay tres palancas: un plazo más corto (la cuota sube, pero los intereses totales bajan mucho), un interés más bajo (negociar o subrogar a otro banco) y amortizar anticipadamente cuando puedas. Prueba en la calculadora a pasar de 30 a 25 años y verás cuánto cambia lo que pagas al banco."}
+],
+"pasos": ["Escribe el precio de la vivienda.", "Indica cuánto pones de entrada con tus ahorros.", "Pon el tipo de interés anual que te ofrece el banco (TIN).", "Elige el plazo en años y mira la cuota mensual, los intereses y el total."],
+"ejemplo": "Una vivienda de 250.000 con 50.000 de entrada deja un préstamo de 200.000 (financias el 80 %). Al 3 % a 30 años la cuota es de 843,21 al mes. En total pagarás 303.555 al banco, de los que 103.555 son intereses.",
+"faq": [
+{"q": "¿Cuánto pagaría al mes por una hipoteca de 200.000?", "a": "Depende del interés y del plazo. Al 3 % a 30 años, unos 843 al mes; a 25 años, unos 948; y al 2,5 % a 30 años, unos 790."},
+{"q": "¿Qué sueldo necesito para una hipoteca?", "a": "Los bancos suelen pedir que la cuota no pase del 30 al 35 % de tus ingresos netos. Para una cuota de 850 al mes necesitarías ingresar unos 2.400 o más. Calcúlalo con la calculadora de hipoteca máxima."},
+{"q": "¿Qué diferencia hay entre TIN y TAE?", "a": "El TIN es el interés que se aplica al préstamo y es el que se usa para calcular la cuota. La TAE incluye además comisiones y gastos y sirve para comparar ofertas entre bancos."},
+{"q": "¿La cuota incluye seguros y gastos?", "a": "No. La cuota es solo capital más intereses. Si el banco te exige seguros de vida u hogar o productos vinculados, súmalos aparte."},
+{"q": "¿Es mejor una hipoteca a 25 o a 30 años?", "a": "A 30 años la cuota es más baja pero pagas bastantes más intereses en total. Si puedes asumir la cuota a 25 años, ahorras dinero; si no, elegir 30 y amortizar cuando puedas también funciona."}
+],
+"rel": ["hipoteca-maxima", "comprar-o-alquilar", "anos-para-pagar-hipoteca-con-aportacion-extra", "gastos-compra-vivienda", "ahorro-para-entrada-vivienda", "cuota-prestamo", "endeudamiento"]
+},
+
+"hipoteca-maxima": {
+"kw": "qué hipoteca me puedo permitir",
+"title": "¿Qué hipoteca me puedo permitir? Calcúlalo con tu sueldo",
+"desc": "Descubre cuánto te prestaría el banco y qué precio de vivienda puedes buscar según tus ingresos netos, tus deudas, el interés y el plazo.",
+"intro": "Antes de enamorarte de una casa conviene saber cuánto te puede prestar el banco. Esta calculadora parte de tus ingresos netos al mes, resta lo que ya pagas en otras deudas y aplica el porcentaje de esfuerzo que aceptan las entidades para darte el préstamo máximo y un precio orientativo de vivienda.",
+"guia": [
+{"h": "La regla del 30-35 % de los bancos", "p": "Los bancos no suelen aprobar una hipoteca si la suma de todas tus cuotas (hipoteca, coche, préstamos, tarjetas) supera el 30 al 40 % de tus ingresos netos mensuales. Con un esfuerzo del 35 % e ingresos de 3.000, el máximo que puedes pagar en cuotas son 1.050; si ya pagas 200 de otras deudas, te quedan 850 para la hipoteca. Puedes revisar tu situación actual con la calculadora de [capacidad de endeudamiento](endeudamiento)."},
+{"h": "Del préstamo máximo al precio de la vivienda", "p": "Con esa cuota máxima, el interés y el plazo se calcula el préstamo que podrías devolver. Como el banco suele financiar el 80 %, el precio de vivienda orientativo es el préstamo dividido entre 0,8. Recuerda que, además del 20 % de entrada, necesitas en torno a un 10 % para impuestos y gastos de compra, así que tus ahorros tienen que cubrir alrededor del 30 % del precio."},
+{"h": "Si no te sale la cuenta", "p": "Puedes alargar el plazo, comprar con otra persona (se suman los ingresos), cancelar otras deudas antes de pedir la hipoteca o ahorrar más entrada. Si aún no tienes ahorros suficientes, calcula [cuánto tardarías en ahorrar la entrada](ahorro-para-entrada-vivienda) y compara con lo que te costaría [alquilar](comprar-o-alquilar) mientras tanto."}
+],
+"pasos": ["Escribe tus ingresos netos al mes (si compráis dos personas, súmalos).", "Indica lo que ya pagas al mes en otras deudas.", "Deja el esfuerzo en 30-35 % o ajústalo.", "Pon el interés y el plazo para ver el préstamo máximo y el precio de vivienda orientativo."],
+"ejemplo": "Con 3.000 de ingresos netos, 200 de otras deudas y un esfuerzo del 35 %, la cuota máxima de hipoteca es de 850 al mes. Al 3 % a 30 años eso permite un préstamo de unos 201.611, lo que equivale a una vivienda de unos 252.014 financiando el 80 %.",
+"faq": [
+{"q": "¿Cuánto me presta el banco con 2.000 euros de sueldo?", "a": "Con 2.000 netos al mes y sin otras deudas, la cuota máxima al 35 % es de 700. Al 3 % a 30 años eso da un préstamo de unos 166.000, para una vivienda de unos 207.000."},
+{"q": "¿Qué porcentaje del sueldo puede ir a la hipoteca?", "a": "Lo recomendable es que todas tus deudas no superen el 30-35 % de tus ingresos netos. Algunos bancos aceptan hasta el 40 % con sueldos altos, pero cuanto más bajo, más margen tendrás para imprevistos."},
+{"q": "¿Cuánto dinero necesito ahorrado para comprar una casa?", "a": "En general, alrededor del 30 % del precio: un 20 % de entrada que no financia el banco y en torno a un 10 % de impuestos y gastos de compra."},
+{"q": "¿Cuentan las pagas extra en los ingresos?", "a": "Muchos bancos usan los ingresos netos anuales divididos entre 12, así que las pagas extra sí suman. Si quieres ir sobre seguro, usa solo lo que cobras cada mes."}
+],
+"rel": ["cuota-hipoteca", "endeudamiento", "sueldo-neto", "comprar-o-alquilar", "ahorro-para-entrada-vivienda", "alquiler-segun-sueldo"]
+},
+
+"cuota-prestamo": {
+"kw": "calculadora préstamo",
+"title": "Calculadora de préstamos: cuota mensual e intereses",
+"desc": "Calcula la cuota mensual de un préstamo personal o de coche, los intereses totales y lo que acabarás devolviendo según el importe, el TIN y el plazo.",
+"intro": "Esta calculadora de préstamos te dice cuánto pagarás cada mes y cuánto te cuesta de verdad el dinero que pides. Sirve para préstamos personales, de coche, de estudios o reformas: solo tienes que poner el importe, el tipo de interés (TIN) y el plazo en meses.",
+"guia": [
+{"h": "Cómo se calcula la cuota de un préstamo", "p": "La mayoría de préstamos al consumo usan el sistema francés, con una cuota fija cada mes. La fórmula es cuota = importe × r / (1 − (1 + r)^−n), con r el TIN anual dividido entre 12 y n el número de meses. Al principio pagas más intereses y menos capital, y al final al revés."},
+{"h": "Plazo largo o corto", "p": "Alargar el plazo baja la cuota pero encarece el préstamo. Por ejemplo, 15.000 al 7 % cuestan 2.821 de intereses a 5 años, pero más del doble (unos 5.900) a 10. Elige el plazo más corto cuya cuota puedas pagar sin apuros y, si te sobra dinero más adelante, valora una [amortización anticipada](amortizacion-anticipada-prestamo)."},
+{"h": "TIN, TAE y comisiones", "p": "La cuota se calcula con el TIN. La TAE incluye además comisiones de apertura y otros gastos, por eso es la cifra que debes usar para comparar ofertas. Desconfía de las cuotas muy bajas a plazos muy largos y de los préstamos rápidos con TAE muy altas; puedes ver lo que cuestan con la calculadora de [coste real de comprar a plazos](coste-real-comprar-a-cuotas-con-interes)."}
+],
+"pasos": ["Escribe el importe que quieres pedir.", "Pon el tipo de interés anual (TIN) de la oferta.", "Indica el plazo en meses (60 meses son 5 años).", "Mira la cuota mensual, los intereses totales y el total a devolver."],
+"ejemplo": "Un préstamo de 15.000 al 7 % TIN a 60 meses tiene una cuota de 297,02 al mes. En total devolverás 17.821, de los que 2.821 son intereses.",
+"faq": [
+{"q": "¿Cuánto pagaría al mes por un préstamo de 10.000 euros?", "a": "Al 7 % a 5 años la cuota es de unos 198 al mes; a 3 años, unos 309; y a 8 años, unos 136, aunque pagarías más intereses."},
+{"q": "¿Qué es mejor, un préstamo a más o menos plazo?", "a": "A menos plazo pagas menos intereses en total, pero la cuota es más alta. Elige el plazo más corto que puedas permitirte cómodamente."},
+{"q": "¿Qué interés es normal en un préstamo personal?", "a": "Depende del banco, de tu perfil y de si domicilias la nómina. Compara siempre la TAE, que incluye comisiones, entre varias ofertas."},
+{"q": "¿Puedo devolver el préstamo antes de tiempo?", "a": "Sí. Puedes amortizar parte o todo antes de plazo. En España la comisión por amortización anticipada en préstamos al consumo está limitada por ley."}
+],
+"rel": ["amortizacion-anticipada-prestamo", "endeudamiento", "cuota-hipoteca", "tarjeta-credito", "interes-prestamo-consumo-12-24-36-meses", "coste-real-comprar-a-cuotas-con-interes"]
+},
+
+"interes-compuesto": {
+"kw": "calculadora interés compuesto",
+"title": "Calculadora de interés compuesto con aportaciones mensuales",
+"desc": "Calcula cuánto crece tu dinero con interés compuesto: capital inicial, aportación mensual, rentabilidad y años. Ve los intereses ganados y el gráfico año a año.",
+"intro": "El interés compuesto es lo que hace que los intereses generen a su vez intereses, y por eso el tiempo pesa tanto al invertir o ahorrar. Con esta calculadora pones lo que tienes, lo que puedes aportar cada mes, la rentabilidad esperada y los años, y ves el capital final y cuánto viene de tus aportaciones y cuánto de los intereses.",
+"guia": [
+{"h": "La fórmula del interés compuesto", "p": "Sin aportaciones, el capital final es C × (1 + r)^n, con r la rentabilidad de cada periodo y n el número de periodos. Con aportaciones mensuales la calculadora va mes a mes: suma los intereses del saldo (interés anual / 12) y después añade la aportación. Si no reinviertes los intereses, lo que tienes es [interés simple](interes-simple)."},
+{"h": "Por qué el tiempo importa más que la cantidad", "p": "Con 200 al mes al 6 %, en 10 años tendrías unos 32.800, pero en 30 años más de 200.000, aunque solo has aportado el triple. Empezar antes es lo que más cuenta. Un truco rápido para saber cuánto tarda en duplicarse tu dinero es la [regla del 72](regla-del-72)."},
+{"h": "Qué rentabilidad poner", "p": "Usa una cifra realista: un depósito o una cuenta remunerada da poco más que la inflación, y la bolsa mundial ha dado históricamente alrededor de un 6-8 % anual a largo plazo, con años muy malos por el camino. Ten en cuenta que la [inflación](inflacion-poder-adquisitivo) resta poder de compra y que los beneficios pagan impuestos al venderlos."}
+],
+"pasos": ["Escribe el capital con el que empiezas.", "Pon cuánto aportarás cada mes (puede ser 0).", "Indica la rentabilidad anual esperada.", "Elige los años y mira el capital final, el total aportado y los intereses ganados."],
+"ejemplo": "Empezando con 5.000 y aportando 200 al mes al 6 % anual durante 20 años, tendrías 108.959. De ese total, 53.000 son tus aportaciones y 55.959 son intereses: tu dinero se multiplica por 2,06.",
+"faq": [
+{"q": "¿Qué es el interés compuesto?", "a": "Es el interés que se calcula sobre el capital más los intereses acumulados. Cada periodo los intereses se suman al capital y generan nuevos intereses."},
+{"q": "¿Cuánto tendré si ahorro 100 al mes durante 20 años?", "a": "Al 6 % anual, unos 46.200, de los que 24.000 son tus aportaciones. Al 3 %, unos 32.800."},
+{"q": "¿Qué diferencia hay entre interés simple y compuesto?", "a": "En el simple los intereses se calculan siempre sobre el capital inicial. En el compuesto se suman al capital y generan más intereses, por eso crece más con el tiempo."},
+{"q": "¿Es real una rentabilidad del 6 %?", "a": "Es un promedio histórico razonable para una cartera diversificada de acciones a largo plazo, pero no está garantizado y habrá años con pérdidas. Para productos sin riesgo usa rentabilidades más bajas."}
+],
+"rel": ["regla-del-72", "interes-simple", "rentabilidad-anualizada", "ahorro-jubilacion", "independencia-financiera", "dinero-invirtiendo-50-200-500-al-mes"]
+},
+
+"porcentajes": {
+"kw": "calculadora de porcentajes",
+"title": "Calculadora de porcentajes: el % de una cifra, subidas y bajadas",
+"desc": "Calcula porcentajes al instante: el X % de una cantidad, qué porcentaje es una cifra de otra, sumar o restar un porcentaje y la variación entre dos valores.",
+"intro": "Esta calculadora de porcentajes resuelve de una vez las cuentas más habituales: cuánto es un porcentaje de una cifra, qué tanto por ciento representa un número de otro, cómo queda una cifra si le sumas o le restas un porcentaje y cuánto ha variado de un valor a otro.",
+"guia": [
+{"h": "Cómo calcular el porcentaje de una cantidad", "p": "Multiplica la cantidad por el porcentaje y divide entre 100. El 21 % de 250 es 250 × 21 / 100 = 52,5. Un atajo: el 10 % es dividir entre 10, el 50 % es la mitad y el 25 % es la cuarta parte. Para el caso concreto del impuesto sobre el precio, usa la [calculadora de IVA](iva)."},
+{"h": "Qué porcentaje es un número de otro", "p": "Divide la parte entre el total y multiplica por 100. Si aciertas 30 de 120 preguntas, has acertado 30 / 120 × 100 = 25 %. Es la misma cuenta que sirve para notas, encuestas o cuánto de tu sueldo se va en alquiler."},
+{"h": "Subidas, bajadas y variación porcentual", "p": "Para sumar un porcentaje multiplica por (1 + % / 100) y para restarlo por (1 − % / 100). La variación entre dos valores es (nuevo − antiguo) / antiguo × 100. Ojo: subir un 20 % y luego bajar un 20 % no te deja igual, te deja un 4 % por debajo. Para rebajas encadenadas tienes la [calculadora de descuentos](descuento) y para sueldos la de [subida de sueldo](aumento-sueldo)."}
+],
+"pasos": ["Para el % de una cifra, rellena «Porcentaje» y «De la cifra».", "Para saber qué % es un número de otro, rellena las dos casillas de abajo.", "Los resultados se calculan solos: el %, la suma, la resta y la variación."],
+"ejemplo": "El 21 % de 250 es 52,5; 250 más un 21 % son 302,5 y 250 menos un 21 % son 197,5. Y 30 de 120 es el 25 %.",
+"faq": [
+{"q": "¿Cómo se saca el porcentaje de un número?", "a": "Multiplica el número por el porcentaje y divide entre 100. Por ejemplo, el 15 % de 80 es 80 × 15 / 100 = 12."},
+{"q": "¿Cómo calculo qué porcentaje es una cantidad de otra?", "a": "Divide la cantidad entre el total y multiplica por 100. 45 de 180 es 45 / 180 × 100 = 25 %."},
+{"q": "¿Cómo se calcula un aumento porcentual?", "a": "Resta el valor antiguo al nuevo, divide entre el antiguo y multiplica por 100. De 50 a 65 hay un aumento del 30 %."},
+{"q": "¿Cómo se resta un porcentaje a una cantidad?", "a": "Multiplica por 1 menos el porcentaje en tanto por uno. Restar un 30 % a 80 es 80 × 0,70 = 56."}
+],
+"rel": ["regla-de-tres", "descuento", "iva", "cuanto-subio-o-bajo-un-precio-en-porcentaje", "que-porcentaje-es-a-de-b", "valor-inicial-desde-porcentaje-y-resultado-final"]
+},
+
+"descuento": {
+"kw": "calculadora de descuentos",
+"title": "Calculadora de descuentos: precio final con rebaja",
+"desc": "Calcula el precio final tras un descuento o dos rebajas encadenadas, cuánto ahorras y el descuento real total. Ideal para rebajas y Black Friday.",
+"intro": "¿Cuánto cuesta con el 30 % de descuento? ¿Y si encima te hacen otro 10 % en caja? Esta calculadora de descuentos te da el precio final, lo que ahorras y el descuento real cuando se aplican dos rebajas seguidas, que casi nunca es la suma de las dos.",
+"guia": [
+{"h": "Cómo calcular un descuento", "p": "Precio final = precio × (1 − descuento / 100). Un 30 % sobre 80 es 80 × 0,70 = 56, y ahorras 24. Si quieres saber el precio que tenía algo antes de rebajarlo, la cuenta es dividir: precio original = precio rebajado / (1 − descuento / 100), como en la calculadora de [precio original antes del descuento](precio-original-antes-del-descuento)."},
+{"h": "Descuentos encadenados: por qué 30 % + 10 % no es 40 %", "p": "El segundo descuento se aplica sobre el precio ya rebajado, no sobre el original. Por eso un 30 % y luego un 10 % equivalen a un 37 %: 0,70 × 0,90 = 0,63. Lo mismo pasa con los cupones y las promociones «extra». Si además el precio no llevaba IVA, súmalo después con la [calculadora de IVA](iva)."},
+{"h": "Ofertas tipo 2x1 o 3x2", "p": "Un 2x1 equivale a un 50 % de descuento por unidad y un 3x2 a un 33 %, pero solo si de verdad necesitas todas las unidades. Para comparar packs y formatos usa la calculadora de [precio por unidad](comparar-precio-unidad)."}
+],
+"pasos": ["Escribe el precio original.", "Pon el descuento en porcentaje.", "Si hay una segunda rebaja o cupón, ponla también (o deja 0).", "Mira el precio final, lo que ahorras y el descuento real."],
+"ejemplo": "Un producto de 80 con un 30 % y después un 10 % extra se queda en 50,40. Ahorras 29,60, que es un descuento real del 37 %, no del 40 %.",
+"faq": [
+{"q": "¿Cómo se calcula el 20 % de descuento?", "a": "Multiplica el precio por 0,80. Por ejemplo, 50 con un 20 % de descuento se queda en 40."},
+{"q": "¿Dos descuentos se suman?", "a": "No. El segundo se aplica sobre el precio ya rebajado. Un 20 % más un 10 % equivalen a un 28 %, no a un 30 %."},
+{"q": "¿Cómo sé el precio original de algo rebajado?", "a": "Divide el precio rebajado entre 1 menos el descuento. Si cuesta 56 con un 30 % de descuento, el original era 56 / 0,70 = 80."},
+{"q": "¿Cuánto descuento es un 3x2?", "a": "Pagas 2 de cada 3 unidades, así que es un descuento del 33,3 % por unidad."}
+],
+"rel": ["porcentajes", "precio-original-antes-del-descuento", "precio-final-varios-descuentos-y-cupon", "descuento-en-cadena-con-iva", "comparar-precio-unidad", "precio-por-unidad-con-descuento-2x1-3x2"]
+},
+
+"regla-de-tres": {
+"kw": "regla de tres",
+"title": "Calculadora de regla de tres simple directa e inversa",
+"desc": "Resuelve una regla de tres simple directa o inversa al instante: si A es a B, ¿cuánto es C? Con la fórmula y ejemplos fáciles de entender.",
+"intro": "La regla de tres sirve para encontrar un valor desconocido cuando sabes cómo se relacionan otros dos. Escribe los tres datos que conoces y la calculadora te da a la vez el resultado si la relación es directa y si es inversa, para que elijas el que corresponde a tu caso.",
+"guia": [
+{"h": "Regla de tres directa", "p": "Es directa cuando, si una magnitud sube, la otra también sube en la misma proporción: más kilos, más precio; más horas, más sueldo. La fórmula es X = B × C / A. Si 3 kilos cuestan 12, 5 kilos cuestan 12 × 5 / 3 = 20. Muchas cuentas de porcentajes son reglas de tres directas, que también puedes hacer con la [calculadora de porcentajes](porcentajes)."},
+{"h": "Regla de tres inversa", "p": "Es inversa cuando, si una sube, la otra baja: más trabajadores, menos días; más velocidad, menos tiempo. La fórmula es X = A × B / C. Si 3 obreros tardan 12 días, 5 obreros tardan 3 × 12 / 5 = 7,2 días."},
+{"h": "Cómo saber si es directa o inversa", "p": "Pregúntate: si duplico el primer dato, ¿el segundo se duplica o se reduce a la mitad? Si se duplica, es directa; si se reduce a la mitad, es inversa. En recetas, por ejemplo, la cantidad de ingredientes es directa al número de comensales, como en la calculadora para [escalar una receta](escalar-receta-comensales)."}
+],
+"pasos": ["Escribe el primer dato conocido (A).", "Escribe lo que corresponde a A (B).", "Escribe el nuevo dato (C).", "Elige el resultado directo o inverso según tu caso."],
+"ejemplo": "Si 3 corresponde a 12, entonces 5 corresponde a 20 con regla de tres directa (12 × 5 / 3) y a 7,2 con regla de tres inversa (3 × 12 / 5).",
+"faq": [
+{"q": "¿Cuál es la fórmula de la regla de tres simple?", "a": "Directa: X = B × C / A. Inversa: X = A × B / C. A y B son los datos que se corresponden y C es el nuevo dato."},
+{"q": "¿Cómo sé si una regla de tres es directa o inversa?", "a": "Si al aumentar una cantidad la otra también aumenta, es directa. Si al aumentar una la otra disminuye, es inversa."},
+{"q": "¿Cómo se hace un porcentaje con regla de tres?", "a": "Si 100 es a 21, 250 es a X: X = 21 × 250 / 100 = 52,5. Es decir, el 21 % de 250."},
+{"q": "¿Qué es una regla de tres compuesta?", "a": "La que relaciona más de dos magnitudes, por ejemplo obreros, horas y días. Se resuelve encadenando varias reglas de tres simples."}
+],
+"rel": ["porcentajes", "escalar-receta-comensales", "comparar-precio-unidad", "media-moda-mediana", "calculadora-de-fracciones-sumar-restar-simplificar"]
+},
+
+"factura-autonomo": {
+"kw": "calculadora factura autónomo",
+"title": "Calculadora de factura de autónomo con IVA y retención IRPF",
+"desc": "Calcula el total de una factura de autónomo: base imponible, IVA del 21 % y retención de IRPF del 15 % o del 7 %. Sabrás cuánto cobras y cuánto guardar.",
+"intro": "Si eres autónomo y facturas a empresas o a otros profesionales, tu factura lleva IVA y retención de IRPF. Esta calculadora te da el total que debe pagarte el cliente a partir de la base imponible, y te muestra el IVA que tendrás que ingresar a Hacienda y la retención que el cliente adelanta por ti.",
+"guia": [
+{"h": "Cómo se calcula el total de una factura", "p": "Total = base + IVA − retención. El IVA y la retención se calculan siempre sobre la base imponible, nunca uno sobre el otro. Con una base de 1.000, un IVA del 21 % (210) y una retención del 15 % (150), el total a cobrar es 1.060. Si solo necesitas el IVA, tienes la [calculadora de IVA](iva)."},
+{"h": "Retención del 15 % o del 7 %", "p": "La retención general de IRPF para profesionales es del 15 %. Los nuevos autónomos pueden aplicar el 7 % el año en que empiezan y los dos siguientes. A particulares no se les aplica retención, y en muchas actividades empresariales (comercio, hostelería en módulos…) tampoco. Las facturas a clientes de fuera de España tampoco llevan retención española."},
+{"h": "Cuánto dinero es realmente tuyo", "p": "El IVA cobrado no es tuyo: lo ingresas cada trimestre (modelo 303) menos el IVA de tus gastos. La retención es un adelanto de tu IRPF, que se regulariza en la renta. Además pagas la cuota de autónomo cada mes. Para saber cuánto cobrar y que te salgan las cuentas, usa la calculadora de [tarifa de autónomo](tarifa-freelance)."}
+],
+"pasos": ["Escribe la base imponible (tu precio sin impuestos).", "Elige el IVA (21 % general).", "Pon la retención: 15 %, 7 % si eres nuevo autónomo o 0 % si facturas a un particular.", "Mira el total a cobrar, el IVA y la retención."],
+"ejemplo": "Una factura con base de 1.000, IVA del 21 % y retención del 15 % suma 1.000 + 210 − 150 = 1.060. El cliente te paga 1.060, tú ingresas los 210 de IVA en el trimestre y los 150 los ingresa el cliente a cuenta de tu IRPF.",
+"faq": [
+{"q": "¿Cómo se calcula una factura con IVA e IRPF?", "a": "Calcula el IVA y la retención sobre la base, suma el IVA y resta la retención. Base 500: IVA 105, retención 75, total 530."},
+{"q": "¿Cuándo se aplica la retención del 7 %?", "a": "El año de inicio de la actividad profesional y los dos siguientes, siempre que no hayas ejercido una actividad profesional en el año anterior."},
+{"q": "¿Hay que poner retención en las facturas a particulares?", "a": "No. La retención solo se aplica cuando el cliente es una empresa o un profesional que actúa como tal."},
+{"q": "¿La retención se calcula sobre el total con IVA?", "a": "No, siempre sobre la base imponible."}
+],
+"rel": ["iva", "tarifa-freelance", "retencion-y-neto-de-pago", "ganancia-neta-por-hora-freelance", "margen", "sueldo-neto"]
+},
+
+"aumento-sueldo": {
+"kw": "calcular subida de sueldo",
+"title": "Calculadora de subida de sueldo: tu nuevo salario con el aumento",
+"desc": "Calcula tu nuevo sueldo anual y por paga con un aumento en porcentaje, y cuánto ganas de más al año. Para 12 o 14 pagas.",
+"intro": "Si te han ofrecido una subida o vas a negociarla, esta calculadora te dice cómo queda tu sueldo bruto anual, cuánto cobrarás en cada paga y cuánto ganas de más al año. Para ver cuánto te llega al bolsillo después de impuestos, pasa el resultado por la calculadora de [sueldo neto](sueldo-neto).",
+"guia": [
+{"h": "Cómo calcular un aumento de sueldo", "p": "Nuevo sueldo = sueldo actual × (1 + aumento / 100). Un 5 % sobre 28.000 da 29.400, es decir, 1.400 más al año. Dividido entre 14 pagas, cada paga sube de 2.000 a 2.100. Si lo que tienes es la cifra nueva y quieres saber el porcentaje, usa la [calculadora de porcentajes](porcentajes)."},
+{"h": "Subida bruta y subida neta", "p": "El aumento se negocia en bruto, pero lo que notas es el neto. Como el IRPF es progresivo, la parte que sube puede tributar a un tipo más alto que la media de tu sueldo, aunque nunca vas a cobrar menos por ganar más. Una subida del 5 % bruto suele quedarse en algo menos en neto."},
+{"h": "Subida e inflación", "p": "Si los precios han subido un 3 % y tu sueldo un 2 %, en realidad has perdido poder de compra. Compara tu aumento con la [inflación](inflacion-poder-adquisitivo) para saber si ganas o pierdes."}
+],
+"pasos": ["Escribe tu sueldo bruto anual actual.", "Pon el aumento en porcentaje.", "Indica cuántas pagas cobras al año (12 o 14).", "Mira el nuevo sueldo anual, lo que ganas de más y la nueva paga."],
+"ejemplo": "Con un sueldo de 28.000 brutos al año y una subida del 5 %, el nuevo sueldo es de 29.400: ganas 1.400 más al año. En 14 pagas, cada una pasa a ser de 2.100, 100 más que antes.",
+"faq": [
+{"q": "¿Cómo calculo el porcentaje de subida de mi sueldo?", "a": "Resta el sueldo antiguo al nuevo, divide entre el antiguo y multiplica por 100. De 25.000 a 26.500 es una subida del 6 %."},
+{"q": "¿Puedo cobrar menos en neto si me suben el sueldo?", "a": "No. El IRPF es progresivo por tramos: solo la parte que entra en un tramo superior paga más. Puede subir tu retención, pero tu neto siempre aumenta."},
+{"q": "¿Cuánto es una subida del 3 % sobre 30.000?", "a": "900 más al año, hasta 30.900. En 14 pagas, unas 64 más por paga en bruto."}
+],
+"rel": ["sueldo-neto", "sueldo-por-hora", "aumento-porcentaje-sueldo-mensual-anual", "inflacion-poder-adquisitivo", "porcentajes", "horas-extra"]
+},
+
+"sueldo-por-hora": {
+"kw": "calcular sueldo por hora",
+"title": "Calculadora de sueldo por hora: cuánto cobras por hora trabajada",
+"desc": "Convierte tu sueldo anual en lo que cobras por hora y por día, teniendo en cuenta tus horas semanales y tus vacaciones. Rápida y gratuita.",
+"intro": "Saber cuánto cobras por hora sirve para comparar ofertas de trabajo, calcular horas extra o decidir si te compensa un trabajo extra. Esta calculadora divide tu sueldo anual entre las horas que trabajas de verdad, descontando las semanas de vacaciones.",
+"guia": [
+{"h": "Cómo se calcula", "p": "Sueldo por hora = sueldo anual / (horas a la semana × semanas trabajadas). Un año tiene 52 semanas; si tienes 4,5 semanas de vacaciones y festivos, trabajas unas 47,5. Con 40 horas semanales son 1.900 horas al año, y con 26.000 de sueldo salen 13,68 por hora."},
+{"h": "Bruto o neto", "p": "Si pones el sueldo bruto, obtienes el coste por hora antes de impuestos; para saber lo que te llega de verdad, usa el neto que te da la calculadora de [sueldo neto](sueldo-neto). Para pagos puntuales o extras, la calculadora de [horas extra](horas-extra) te ayuda a valorarlas."},
+{"h": "Comparar con trabajar por tu cuenta", "p": "Si te planteas hacerte autónomo, no compares tu sueldo por hora con tu tarifa: como autónomo pagas tu cuota, tus gastos y las horas que no facturas. Calcula lo que tendrías que cobrar con la [tarifa de autónomo](tarifa-freelance)."}
+],
+"pasos": ["Escribe tu sueldo anual.", "Pon las horas que trabajas a la semana.", "Indica las semanas de vacaciones y festivos al año.", "Mira cuánto cobras por hora y por día."],
+"ejemplo": "Con 26.000 al año, 40 horas a la semana y 4,5 semanas de vacaciones trabajas 1.900 horas al año: cobras 13,68 por hora y 109,47 por una jornada de 8 horas.",
+"faq": [
+{"q": "¿Cuánto es 1.500 al mes por hora?", "a": "Con 12 pagas son 18.000 al año. A 40 horas semanales y 47,5 semanas trabajadas, unos 9,47 por hora."},
+{"q": "¿Cuántas horas se trabajan al año a jornada completa?", "a": "En España, con 40 horas semanales, los convenios suelen fijar entre 1.700 y 1.800 horas efectivas al año tras vacaciones y festivos."},
+{"q": "¿Cómo paso el sueldo por hora a sueldo mensual?", "a": "Multiplica el precio por hora por las horas anuales y divide entre 12. 12 por hora × 1.800 horas = 21.600 al año, 1.800 al mes."}
+],
+"rel": ["sueldo-neto", "aumento-sueldo", "horas-extra", "tarifa-freelance", "cuanto-cuesta-una-hora-de-mi-tiempo", "sueldo-diario-semanal-a-mensual"]
+},
+
+"dias-entre-fechas": {
+"kw": "calcular días entre fechas",
+"title": "Calcular días entre dos fechas: naturales y laborables",
+"desc": "Cuenta los días naturales, semanas, meses y días laborables (de lunes a viernes) que hay entre dos fechas. Para plazos, contratos, vacaciones o embarazos.",
+"intro": "¿Cuántos días faltan para una fecha o cuántos han pasado desde otra? Elige la fecha de inicio y la de fin y la calculadora te dice los días naturales, las semanas, los meses aproximados y los días laborables de lunes a viernes que hay entre las dos.",
+"guia": [
+{"h": "Días naturales y días hábiles", "p": "Los días naturales son todos los del calendario. Los hábiles o laborables suelen ser de lunes a viernes. En plazos administrativos en España se excluyen sábados, domingos y festivos; la calculadora descuenta fines de semana pero no festivos, que cambian según la comunidad y el municipio, así que réstalos tú si los hay."},
+{"h": "Cómo se cuentan los días", "p": "Se cuenta desde la fecha de inicio sin incluir la de fin: del 1 al 2 de enero hay 1 día. Si quieres incluir los dos extremos, como en algunas reservas o contratos, suma 1 al resultado. Para cuentas atrás concretas tienes [días para mi cumpleaños](dias-para-mi-cumpleanos) y [días laborables hasta una fecha](cuenta-atras-dias-laborables)."},
+{"h": "Usos habituales", "p": "Plazos de devolución y garantías, días de vacaciones, duración de un contrato, intereses de demora por días de retraso (con la calculadora de [interés de demora](interes-mora)) o saber tu [edad en días](edad-en-dias)."}
+],
+"pasos": ["Elige la fecha de inicio.", "Elige la fecha de fin.", "Lee los días naturales, las semanas, los días laborables y los meses aproximados."],
+"ejemplo": "Del 1 de enero al 1 de abril de 2027 hay 90 días naturales (31 + 28 + 31), casi 13 semanas, y 64 días laborables de lunes a viernes, sin descontar festivos.",
+"faq": [
+{"q": "¿Cuántos días hay entre dos fechas?", "a": "Resta la fecha inicial a la final. La calculadora lo hace sola y tiene en cuenta los meses de 28, 29, 30 y 31 días y los años bisiestos."},
+{"q": "¿Se cuenta el primer día y el último?", "a": "Se cuenta el primero y no el último. Si necesitas incluir los dos, suma un día."},
+{"q": "¿Cuántos días laborables tiene un año?", "a": "Unos 261 de lunes a viernes. Descontando los festivos nacionales, autonómicos y locales, en España quedan alrededor de 249."},
+{"q": "¿Los días hábiles incluyen el sábado?", "a": "En los plazos administrativos en España, no: desde 2016 los sábados son inhábiles, igual que los domingos y festivos."}
+],
+"rel": ["cuenta-atras-dias-laborables", "horas-entre-dos-fechas", "edad-en-dias", "dias-para-mi-cumpleanos", "interes-mora", "cuantos-dias-faltan-para-mi-jubilacion"]
+},
+
+"comprar-o-alquilar": {
+"kw": "comprar o alquilar calculadora",
+"title": "¿Comprar o alquilar vivienda? Calculadora para comparar",
+"desc": "Compara el coste anual real de comprar una vivienda frente a alquilarla: alquiler, intereses de la hipoteca, gastos del propietario y coste de oportunidad.",
+"intro": "Comprar no siempre es mejor que alquilar, ni al revés. Esta calculadora compara solo el dinero que no recuperas en cada caso: el alquiler frente a los intereses de la hipoteca, los gastos de ser propietario y lo que dejarías de ganar con tus ahorros invertidos.",
+"guia": [
+{"h": "Qué se compara", "p": "Al alquilar, el coste es el alquiler anual. Al comprar, la parte de la cuota que amortiza capital no se pierde (es ahorro en ladrillo), pero sí los intereses, el IBI, la comunidad, el seguro y el mantenimiento, y la rentabilidad que daría tu entrada si la invirtieras. La calculadora supone que financias el 80 % y no tiene en cuenta si la vivienda sube o baja de precio."},
+{"h": "La regla de los años de alquiler", "p": "Divide el precio de la vivienda entre el alquiler anual. Si sale menos de 15-20 años, comprar suele compensar a largo plazo; si sale más de 25, alquilar suele ser más eficiente. También cuenta cuánto tiempo te vas a quedar: los gastos de compra (en torno al 10 %) se amortizan en varios años."},
+{"h": "Antes de decidir", "p": "Comprueba [qué hipoteca te puedes permitir](hipoteca-maxima), cuánto sería la [cuota de la hipoteca](cuota-hipoteca) y cuánto te queda tras el [alquiler según tu sueldo](alquiler-segun-sueldo). Si inviertes la entrada en lugar de comprar, la [calculadora de interés compuesto](interes-compuesto) te dice cuánto podría crecer."}
+],
+"pasos": ["Escribe el precio de la vivienda y el alquiler de una similar.", "Pon los gastos de compra en porcentaje (unos 10 %).", "Indica el interés de la hipoteca y los gastos anuales del propietario.", "Pon la rentabilidad que sacarías a tus ahorros si no compraras."],
+"ejemplo": "Una vivienda de 250.000 que se alquila por 1.000 al mes cuesta 12.000 al año alquilada. Comprándola, el coste no recuperable sale en unos 10.500 al año (intereses al 3 %, 1.500 de gastos y la rentabilidad perdida del 4 % de la entrada), así que comprar ahorra unos 1.500 al año. La vivienda equivale a 20,8 años de alquiler.",
+"faq": [
+{"q": "¿Es mejor comprar o alquilar?", "a": "Depende del precio frente al alquiler, del tiempo que vayas a quedarte y de tus ahorros. Si te vas a quedar muchos años y la vivienda cuesta menos de unos 20 años de alquiler, comprar suele compensar."},
+{"q": "¿Cuántos años tengo que vivir en una casa para que compense comprar?", "a": "Como mínimo unos 5 a 7 años, para amortizar los gastos de compra y venta, que suman en torno a un 10-15 % del precio."},
+{"q": "¿Qué gastos tiene ser propietario?", "a": "IBI, comunidad, seguro de hogar, mantenimiento y derramas. Suelen sumar entre un 1 % y un 2 % del valor de la vivienda al año."}
+],
+"rel": ["cuota-hipoteca", "hipoteca-maxima", "rentabilidad-alquiler", "alquiler-segun-sueldo", "gastos-compra-vivienda", "precio-metro-cuadrado-alquiler"]
+},
+
+"tarifa-freelance": {
+"kw": "calcular tarifa por hora autónomo",
+"title": "Calculadora de tarifa de autónomo: cuánto cobrar por hora",
+"desc": "Calcula cuánto debes cobrar por hora o por día como autónomo o freelance para ganar lo que quieres, cubriendo gastos, impuestos y horas no facturables.",
+"intro": "El error más habitual al empezar como autónomo es cobrar por hora lo mismo que ganabas por hora como asalariado. Esta calculadora parte de lo que quieres ganar al año, suma tus gastos e impuestos y lo reparte solo entre las horas que de verdad puedes facturar.",
+"guia": [
+{"h": "Cómo se calcula la tarifa", "p": "Tarifa por hora = (lo que quieres ganar + gastos e impuestos) / (días facturables × horas facturables al día). Si quieres 30.000 netos, tienes 12.000 de gastos e impuestos y facturas 200 días a 6 horas, necesitas cobrar 35 por hora, o 210 por día."},
+{"h": "Horas facturables, no horas trabajadas", "p": "Vacaciones, festivos, días de enfermedad, buscar clientes, hacer presupuestos o llevar la contabilidad no se cobran. Por eso un autónomo suele facturar entre 150 y 220 días al año y de 4 a 6 horas al día, aunque trabaje más."},
+{"h": "Qué meter en gastos", "p": "Cuota de autónomo, gestoría, software, equipo, seguros, formación y el IRPF que pagarás. El IVA no: se suma aparte en la factura. Para hacer las facturas con IVA y retención usa la [calculadora de factura de autónomo](factura-autonomo) y para comparar con un empleo, la de [sueldo por hora](sueldo-por-hora)."}
+],
+"pasos": ["Escribe lo que quieres ganar al año, ya limpio.", "Suma tus gastos e impuestos anuales.", "Indica los días que puedes facturar al año.", "Pon las horas facturables por día y mira tu tarifa."],
+"ejemplo": "Para ganar 30.000 al año con 12.000 de gastos e impuestos, facturando 200 días a 6 horas, necesitas facturar 42.000: una tarifa de 35 por hora o 210 por día, más IVA.",
+"faq": [
+{"q": "¿Cuánto debería cobrar por hora como freelance?", "a": "Lo suficiente para cubrir lo que quieres ganar más gastos e impuestos, dividido entre tus horas facturables reales. Suele salir entre 1,5 y 2 veces lo que cobrarías por hora como asalariado."},
+{"q": "¿La tarifa incluye el IVA?", "a": "No. La tarifa es la base imponible; el IVA se suma en la factura y lo ingresas a Hacienda."},
+{"q": "¿Cuántos días se facturan al año?", "a": "Entre 150 y 220 según la actividad, tras descontar vacaciones, festivos y tiempo de gestión y ventas."}
+],
+"rel": ["factura-autonomo", "sueldo-por-hora", "cuanto-cobrar-por-proyecto-horas-gastos", "ganancia-neta-por-hora-freelance", "punto-equilibrio", "cuanto-cuesta-una-hora-de-mi-tiempo"]
+}
+}
